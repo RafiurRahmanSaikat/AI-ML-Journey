@@ -1,0 +1,12 @@
+{% extends "school/base.html" %}{% block h1 %}{{ title }}{% endblock %}
+{% block content %}<div class="grid g2"><form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}
+<h2>Upload file</h2><div class="f"><label>CSV, XLSX or JSON file</label><input class="inp" type="file" name="file" accept=".csv,.xlsx,.xlsm,.json" required></div>
+{% if session_choice %}<div class="f"><label>Enroll into session</label><select name="session">{% for s in all_sessions %}<option value="{{ s.pk }}" {% if s.pk == active_session.pk %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select></div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="update" checked> Update students that already exist</label>{% endif %}
+{% if logins %}<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="logins" checked> Create logins (password123)</label>{% endif %}
+<p><button class="btn p">Import</button></p>
+<p class="muted" style="font-size:12px">Download a blank template: <a href="{% url 'import_template' kind 'xlsx' %}">Excel</a> · <a href="{% url 'import_template' kind 'csv' %}">CSV</a>. The importer also understands the school register headers (ID, Roll, Name, Father Name, Mother Name, Class, Section, Date of Birth, Phone, Address); junk dates and Excel phone formulas are cleaned automatically.</p></form>
+<div class="card"><h2>Accepted columns</h2><p class="mono" style="line-height:1.9">{% for c in columns %}<span class="pill">{{ c }}</span> {% endfor %}</p><p class="muted" style="font-size:12px">Only <b>name</b>{% if kind == 'students' %} and <b>class</b>{% endif %} are required. Blank cells never erase existing data.</p></div></div>
+{% if report %}<div class="card"><h2>Result</h2><p><span class="pill ok">{{ report.created }} created</span> <span class="pill">{{ report.updated }} updated</span> <span class="pill {% if report.errors %}bad{% endif %}">{{ report.errors|length }} errors</span> <span class="pill warn">{{ report.warnings|length }} warnings</span></p>
+{% if report.errors %}<h3>Errors</h3><div class="tw"><table>{% for e in report.errors %}<tr><td>Row {{ e.row }}</td><td>{{ e.error }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if report.warnings %}<h3 style="margin-top:12px">Warnings</h3><div class="tw" style="max-height:260px"><table>{% for e in report.warnings %}<tr><td>Row {{ e.row }}</td><td>{{ e.warning }}</td></tr>{% endfor %}</table></div>{% endif %}</div>{% endif %}{% endblock %}

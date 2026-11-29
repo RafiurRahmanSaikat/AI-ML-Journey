@@ -1,0 +1,40 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ school.name }}{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'school/app.css' %}">{% block head %}{% endblock %}</head>
+<body><div class="layout"><div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="side" id="site-drawer">
+ <div class="brand"><div class="logo">{% if school.logo %}<img src="{{ school.logo.url }}" alt="">{% else %}RRS{% endif %}</div>
+  <div><b>{{ school.name }}</b><small>EIIN {{ school.ein }} · Est. {{ school.estd }}</small></div></div>
+ {% with n=request.resolver_match.url_name %}
+ <h4>Overview</h4><a href="{% url 'dashboard' %}" class="{% if n == 'dashboard' %}on{% endif %}">Dashboard</a>
+ <h4>Exams &amp; results</h4>
+ <a href="{% url 'exam_list' %}" class="{% if 'exam' in n and 'marks' not in n %}on{% endif %}">Exams</a>
+ {% if user.can_enter_marks %}<a href="{% url 'marks_home' %}" class="{% if 'marks' in n %}on{% endif %}">Mark entry</a>{% endif %}
+ <a href="{% url 'results_home' %}" class="{% if 'result' in n %}on{% endif %}">Results</a>
+ <a href="{% url 'documents' %}" class="{% if n == 'documents' or n == 'document' %}on{% endif %}">Cards &amp; certificates</a>
+ <h4>People</h4>
+ <a href="{% url 'student_list' %}" class="{% if 'student' in n or n == 'promote' %}on{% endif %}">Students</a>
+ <a href="{% url 'teacher_list' %}" class="{% if 'teacher' in n %}on{% endif %}">Teachers &amp; staff</a>
+ {% if user.is_manager %}<h4>Configuration</h4>
+ <a href="{% url 'sessions' %}" class="{% if n == 'sessions' %}on{% endif %}">Academic sessions</a>
+ <a href="{% url 'classes' %}" class="{% if n == 'classes' %}on{% endif %}">Classes, groups, sections</a>
+ <a href="{% url 'curriculum' %}" class="{% if n == 'curriculum' %}on{% endif %}">Curriculum (subjects)</a>
+ <a href="{% url 'subjects' %}" class="{% if 'subject' in n %}on{% endif %}">Subject marks setup</a>
+ <a href="{% url 'settings' %}" class="{% if n == 'settings' %}on{% endif %}">School &amp; grading</a>{% endif %}
+ {% if user.is_manager %}<a href="{% url 'document_templates' %}" class="{% if n == 'document_templates' %}on{% endif %}">Document templates</a>{% endif %}
+ {% endwith %}
+ <h4>Account</h4><div style="padding:0 10px;font-size:12px">{{ user.get_full_name|default:user.username }}<br><span class="muted">{{ user.get_role_display }}</span></div>
+ <form method="post" action="{% url 'logout' %}" style="padding:8px 10px">{% csrf_token %}<button class="btn s">Sign out</button></form>
+</aside>
+<main class="main app-main">
+ <div class="topbar"><button type="button" class="btn s drawer-toggle" aria-controls="site-drawer" aria-expanded="true">☰ <span>Menu</span></button><div class="top page-heading"><div><p class="eyebrow">School workspace</p><h1>{% block h1 %}{% endblock %}</h1></div><div class="top-actions">
+  <form class="session-switcher" method="post" action="{% url 'switch_session' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+   <label style="margin:0">Session</label>
+   <select name="session" onchange="this.form.submit()" style="width:auto">{% for s in all_sessions %}<option value="{{ s.pk }}" {% if s.pk == active_session.pk %}selected{% endif %}>{{ s.name }}{% if s.is_current %} (current){% endif %}</option>{% endfor %}</select></form></div></div></div>
+ {% if active_session and current_session and active_session.pk != current_session.pk %}<div class="banner">Viewing past session <b>{{ active_session.name }}</b>. New records go into this session. <form method="post" action="{% url 'switch_session' %}" style="display:inline">{% csrf_token %}<input type="hidden" name="session" value="{{ current_session.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn s">Back to {{ current_session.name }}</button></form></div>{% endif %}
+ {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+ {% block content %}{% endblock %}
+</main></div><script>
+(()=>{const body=document.body,d=document.querySelector('#site-drawer'),back=document.querySelector('#drawer-backdrop'),toggle=document.querySelector('.drawer-toggle');function setDrawer(open){body.classList.toggle('sidebar-hidden',!open);d.classList.toggle('open',open);back.classList.toggle('open',open);toggle?.setAttribute('aria-expanded',String(open));}function toggleDrawer(){const mobile=window.matchMedia('(max-width: 760px)').matches;const open=mobile?d.classList.contains('open'):!body.classList.contains('sidebar-hidden');setDrawer(!open);}toggle?.addEventListener('click',toggleDrawer);back?.addEventListener('click',()=>setDrawer(false));d?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches)setDrawer(false);}));})();
+</script>{% block scripts %}{% endblock %}</body></html>

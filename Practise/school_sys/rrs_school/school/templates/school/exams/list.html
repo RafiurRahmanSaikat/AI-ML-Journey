@@ -1,0 +1,12 @@
+{% extends "school/base.html" %}{% block h1 %}Exams · {{ active_session.name }}{% endblock %}
+{% block content %}{% if user.is_manager %}<div class="row" style="justify-content:flex-end;margin-bottom:12px"><a class="btn p" href="{% url 'exam_add' %}" style="flex:none">+ New exam</a>
+<form method="post" action="{% url 'exam_standard' %}" style="flex:none">{% csrf_token %}<button class="btn">Create standard exams</button></form></div>{% endif %}
+<p class="muted">Classes 6–9: Half Yearly &amp; Annual. Class 10: Half Yearly, Pre-Test (Model) &amp; Test Exam.</p>
+<div class="tw"><table><tr><th>Exam</th><th>Class</th><th>Marks entered</th><th>Status</th><th></th></tr>
+{% for r in rows %}<tr><td><b>{{ r.exam.name }}</b><br><small class="muted">{{ r.exam.get_exam_type_display }}{% if r.exam.pass_mark %} · pass {{ r.exam.pass_mark }}%{% endif %}</small></td><td>{{ r.exam.school_class }}</td>
+<td><div class="bar"><i style="width:{{ r.pct }}%"></i></div><small class="muted">{{ r.entered }}/{{ r.expected }}</small></td><td>{% if r.exam.is_published %}<span class="pill ok">Published</span>{% else %}<span class="pill">Draft</span>{% endif %}</td>
+<td style="white-space:nowrap"><a class="btn s p" href="{% url 'marks_grid' r.exam.pk %}">Enter marks</a> <a class="btn s" href="{% url 'result_detail' r.exam.pk %}">Result</a>
+{% if user.is_manager %} <a class="btn s" href="{% url 'exam_edit' r.exam.pk %}">Configure</a>
+<form method="post" action="{% url 'exam_publish' r.exam.pk %}" style="display:inline">{% csrf_token %}<button class="btn s">{% if r.exam.is_published %}Unpublish{% else %}Publish{% endif %}</button></form>
+{% if RRS_DEV_MODE %}<form method="post" action="{% url 'exam_random_fill' r.exam.pk %}" style="display:inline" onsubmit="return confirm('Replace ALL marks of this exam with random TEST data?')">{% csrf_token %}<input type="hidden" name="overwrite" value="1"><button class="btn s">Random test marks</button></form>{% endif %}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted" style="padding:20px">No exams in this session.</td></tr>{% endfor %}</table></div>{% endblock %}

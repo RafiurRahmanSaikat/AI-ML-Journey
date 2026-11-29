@@ -1,0 +1,10 @@
+{% load school_tags %}{% include "school/documents/_head.html" %}<div class="title"><span>Student registration card</span></div>
+<div style="display:flex;justify-content:space-between;margin-bottom:10px"><div>Registration no.: <b>{{ it.student.registration_no|blank:"22" }}</b><br>Session: <b>{{ session.name }}</b> &nbsp; Student ID: <b>{{ it.student.student_id|blank:"14" }}</b></div><div class="photo">{% if it.student.photo %}<img src="{{ it.student.photo.url }}" alt="">{% else %}Photo{% endif %}</div></div>
+<dl class="f"><dt>Student's name</dt><dd>{{ it.student.name }}</dd><dt>Name (Bangla)</dt><dd>{{ it.student.name_bn }}</dd>
+<dt>Class / Section / Group</dt><dd>{% if it.enr %}{{ it.enr.school_class }} / {{ it.enr.section.name|default:"-" }} / {{ it.enr.group|default:"-" }}{% endif %}</dd><dt>Roll no.</dt><dd>{{ it.enr.roll|default_if_none:"" }}</dd>
+<dt>Date of birth</dt><dd>{{ it.student.dob|date:"d F Y" }}</dd><dt>Birth certificate no.</dt><dd>{{ it.student.birth_certificate_no }}</dd><dt>Gender / Religion</dt><dd>{% if it.student %}{{ it.student.get_gender_display }} / {{ it.student.religion }}{% endif %}</dd><dt>Blood group</dt><dd>{{ it.student.blood_group }}</dd>
+<dt>Father's name</dt><dd>{{ it.student.father_name }} {{ it.student.father_name_bn }}</dd><dt>Mother's name</dt><dd>{{ it.student.mother_name }} {{ it.student.mother_name_bn }}</dd><dt>Guardian</dt><dd>{{ it.student.guardian_name }} {{ it.student.guardian_relation }}</dd>
+<dt>Phone</dt><dd>{{ it.student.mobile }}</dd><dt>Present address</dt><dd>{{ it.student.address }}</dd><dt>Permanent address</dt><dd>{{ it.student.permanent_address }}</dd>
+<dt>Previous school</dt><dd>{{ it.student.previous_school }}</dd><dt>Sponsor / scholarship</dt><dd>{{ it.student.sponsor }}</dd><dt>Admission date</dt><dd>{{ it.student.admission_date|date:"d F Y" }}</dd><dt>4th subject</dt><dd>{{ it.enr.fourth_subject|default_if_none:"" }}</dd></dl>
+<p style="margin-top:14px;font-size:12px">I declare that the information above is correct and I will abide by the rules of the school.</p>
+<div class="sign"><div>Student / Guardian</div><div>Class teacher</div><div>Headmaster</div></div>

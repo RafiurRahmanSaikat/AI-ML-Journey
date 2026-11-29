@@ -1,0 +1,622 @@
+NCTB SUBJECT LIST, SUBJECT CODES, MARKS DISTRIBUTION AND ASSESSMENT
+Bangladesh | 2026 Reference | Classes 6–10
+
+
+============================================================
+PART 1: CLASSES 6–8
+============================================================
+
+Classes 6–8 must follow the NCTB class-specific curriculum, subject structure, marks allocation and assessment guidelines.
+
+SSC subject codes and SSC examination marks distributions must NOT be automatically applied to Classes 6–8.
+
+For each subject, configure:
+- Subject Name (English and Bangla)
+- Subject Code (only where officially specified)
+- Full Marks
+- Written Examination Marks
+- Creative Questions (CQ)
+- Short-answer Questions
+- MCQ
+- Practical Marks
+- Continuous Assessment Marks
+- Weekly Periods
+- Assessment Type
+- Details/Description
+
+IMPORTANT:
+
+The following subjects appeared in the earlier reference, but their availability and compulsory/optional status must be verified against the applicable class-wise NCTB structure:
+1. Bangla (বাংলা)
+2. English (ইংরেজি)
+3. Mathematics (গণিত)
+4. Science (বিজ্ঞান)
+5. Bangladesh and Global Studies (বাংলাদেশ ও বিশ্বপরিচয়)
+6. Information and Communication Technology (তথ্য ও যোগাযোগ প্রযুক্তি)
+7. Islam and Moral Education (ইসলাম ও নৈতিক শিক্ষা)
+8. Hindu Religion and Moral Education (হিন্দুধর্ম ও নৈতিক শিক্ষা)
+9. Buddhist Religion and Moral Education (বৌদ্ধধর্ম ও নৈতিক শিক্ষা)
+10. Christian Religion and Moral Education (খ্রিষ্টধর্ম ও নৈতিক শিক্ষা)
+11. Physical Education and Health (শারীরিক শিক্ষা ও স্বাস্থ্য)
+12. Work and Life Oriented Education (কর্ম ও জীবনমুখী শিক্ষা)
+13. Agriculture Studies (কৃষিশিক্ষা)
+14. Home Science (গার্হস্থ্যবিজ্ঞান)
+15. Arts and Crafts (চারু ও কারুকলা)
+16. Music (সংগীত)
+17. Arabic (আরবি)
+18. Sanskrit (সংস্কৃত)
+19. Pali (পালি)
+20. Language and Culture of Minority Ethnic Groups (ক্ষুদ্র নৃ-গোষ্ঠীর ভাষা ও সংস্কৃতি)
+
+============================================================
+PART 2: CLASSES 9–10 (SSC 2026)
+============================================================
+
+Applicable Examination: SSC 2026
+Applicable Classes: 9 and 10
+
+1. Bangla 1st Paper (বাংলা প্রথম পত্র)
+
+Subject Code: 101
+Group: All Groups
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Use the official SSC 2026 Bangla 1st Paper question pattern.
+
+2. Bangla 2nd Paper (বাংলা দ্বিতীয় পত্র)
+
+Subject Code: 102
+Group: All Groups
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Written: 70
+MCQ: 30
+
+
+3. English 1st Paper (ইংরেজি প্রথম পত্র)
+
+Subject Code: 107
+Group: All Groups
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Reading and Writing according to the official SSC 2026 question pattern.
+
+
+4. English 2nd Paper (ইংরেজি দ্বিতীয় পত্র)
+
+Subject Code: 108
+Group: All Groups
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Grammar and Composition: 100
+
+
+5. Mathematics (গণিত)
+
+Subject Code: 109
+Group: All Groups
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Written: 70
+Creative Questions (CQ): 50
+Short-answer Questions: 20
+MCQ: 30
+
+6. Bangladesh and Global Studies (বাংলাদেশ ও বিশ্বপরিচয়)
+
+Subject Code: 150
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Written: 70
+Creative Questions (CQ): 50
+Short-answer Questions: 20
+MCQ: 30
+
+7. Information and Communication Technology (তথ্য ও যোগাযোগ প্রযুক্তি)
+
+Subject Code: 154
+Group: All Groups
+Full Marks: 50
+Assessment Type: MCQ + Practical
+
+Marks Distribution:
+Theory MCQ: 25
+Practical: 25
+
+Practical Distribution:
+Practical Task/Exercise: 15
+Report: 5
+Viva: 5
+
+
+8. Religious and Moral Education
+
+Students take the subject corresponding to their religion.
+
+A. Islam and Moral Education (ইসলাম ও নৈতিক শিক্ষা)
+Subject Code: 111
+Full Marks: 100
+Written: 70
+MCQ: 30
+
+B. Hindu Religion and Moral Education (হিন্দুধর্ম ও নৈতিক শিক্ষা)
+Subject Code: 112
+Full Marks: 100
+Written: 70
+MCQ: 30
+
+C. Buddhist Religion and Moral Education (বৌদ্ধধর্ম ও নৈতিক শিক্ষা)
+Subject Code: 113
+Full Marks: 100
+Written: 70
+MCQ: 30
+
+D. Christian Religion and Moral Education (খ্রিষ্টধর্ম ও নৈতিক শিক্ষা)
+Subject Code: 114
+Full Marks: 100
+Written: 70
+MCQ: 30
+
+Important:
+A student should be assigned the religion subject applicable to them, not all four subjects.
+
+9. Physical Education, Health Science and Sports (শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা)
+
+Subject Code: 147
+Assessment Type: Practical / School-Based Assessment
+
+10. Career Education (ক্যারিয়ার শিক্ষা)
+
+Subject Code: 156
+Assessment Type: Continuous / School-Based Assessment
+
+Full Marks and detailed assessment distribution:
+
+
+============================================================
+PART 3: SCIENCE GROUP
+============================================================
+
+1. Physics (পদার্থবিজ্ঞান)
+
+Subject Code: 136
+Group: Science
+Full Marks: 100
+Assessment Type: Written + Practical
+
+Marks Distribution:
+Creative Questions: 50
+MCQ: 25
+Practical: 25
+
+2. Chemistry (রসায়ন)
+
+Subject Code: 137
+Group: Science
+Full Marks: 100
+Assessment Type: Written + Practical
+
+Marks Distribution:
+Creative Questions: 50
+MCQ: 25
+Practical: 25
+
+3. Biology (জীববিজ্ঞান)
+
+Subject Code: 138
+Group: Science
+Full Marks: 100
+Assessment Type: Written + Practical
+
+Marks Distribution:
+Creative Questions: 50
+MCQ: 25
+Practical: 25
+
+4. Higher Mathematics (উচ্চতর গণিত)
+
+Subject Code: 126
+Group: Science
+Full Marks: 100
+Assessment Type: Written + Practical, as applicable
+
+Marks Distribution:
+Creative Questions: 50
+MCQ: 25
+Practical: 25
+
+============================================================
+PART 4: HUMANITIES / ARTS GROUP
+============================================================
+
+1. History of Bangladesh and World Civilization (বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা)
+
+Subject Code: 153
+Group: Humanities
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Full Marks: 100
+Written: 70
+MCQ: 30
+
+2. Geography and Environment (ভূগোল ও পরিবেশ)
+
+Subject Code: 110
+Group: Humanities
+Full Marks: 100
+Assessment Type: Written + Practical, as applicable
+
+Marks Distribution:
+Full Marks: 100
+Written: 70
+MCQ: 30
+
+3. Economics (অর্থনীতি)
+
+Subject Code: 141
+Group: Humanities
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Full Marks: 100
+Written: 70
+MCQ: 30
+
+4. Civics and Citizenship (পৌরনীতি ও নাগরিকতা)
+
+Subject Code: 140
+Group: Humanities
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Written: 70
+MCQ: 30
+
+5. General Science (সাধারণ বিজ্ঞান)
+
+Subject Code: 127
+Full Marks: 100
+Assessment Type: Written Examination
+
+Written: 70
+MCQ: 30
+
+============================================================
+PART 5: BUSINESS STUDIES / COMMERCE GROUP
+============================================================
+
+1. Business Entrepreneurship (ব্যবসায় উদ্যোগ)
+
+Subject Code: 143
+Group: Business Studies
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Written: 70
+MCQ: 30
+
+2. Accounting (হিসাববিজ্ঞান)
+
+Subject Code: 146
+Group: Business Studies
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Written: 70
+MCQ: 30
+
+3. Finance and Banking (ফিন্যান্স ও ব্যাংকিং)
+
+Subject Code: 152
+Group: Business Studies
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Marks Distribution:
+Written: 70 (Creative Questions: 50 Short-answer Questions: 20)
+MCQ: 30
+
+
+
+PART 6: OPTIONAL / FOURTH SUBJECTS — SSC 2026
+Below is the expanded marks distribution for the subjects you listed. I've separated written, MCQ and practical components. Where I could not verify an exact 2026 allocation from an authoritative subject-specific document, I've marked it rather than presenting an unverified figure as official.
+
+============================================================
+
+1.
+AGRICULTURE STUDIES (কৃষিশিক্ষা)
+Subject Code: 134
+Full Marks: 100
+Assessment Type: Written + Practical
+
+THEORETICAL PART: 75 MARKS
+
+Creative Questions (CQ): 40
+Short-answer Questions: 10
+MCQ: 25
+
+Question Pattern:
+- Creative: 4 questions, all 4 must be answered (4 × 10 = 40).
+- Short-answer: 9 questions, answer 5 (5 × 2 = 10).
+- MCQ: 25 questions, all must be answered (25 × 1 = 25).
+PRACTICAL PART: 25 MARKS
+
+Experiment: 15
+Practical Notebook: 5
+Viva: 5
+
+Total: 100
+============================================================
+2. HOME SCIENCE (গার্হস্থ্যবিজ্ঞান)
+Subject Code: 151
+Full Marks: 100
+Assessment Type: Written + Practical
+
+THEORETICAL PART: 75 MARKS
+
+Creative Questions (CQ): 40
+Short-answer Questions: 10
+MCQ: 25
+
+Question Pattern:
+- Creative: 4 questions, all 4 must be answered (4 × 10 = 40).
+- Short-answer: 9 questions, answer 5 (5 × 2 = 10).
+- MCQ: 25 questions, all must be answered (25 × 1 = 25).
+PRACTICAL PART: 25 MARKS
+
+Practical Experiment: 15
+Result Presentation: 5
+Viva: 5
+
+Total: 100
+============================================================
+3. ARABIC (আরবি)
+Subject Code: 121
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Follow the NCTB-prescribed Arabic examination structure for SSC 2026.
+
+The available SSC 2026 marks-distribution document places Arabic under the common 100-mark category with Sanskrit, Pali and Basic Trade, but does not provide a separate item-by-item marks breakdown.
+
+Do not invent a CQ/MCQ distribution.
+============================================================
+4. SANSKRIT (সংস্কৃত)
+Subject Code: 123
+Correction
+The correct subject code is 123, not 122.
+
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Follow the NCTB-prescribed Sanskrit examination structure for SSC 2026.
+
+The available SSC 2026 marks-distribution document does not provide a separate item-by-item marks breakdown.
+
+Do not invent a CQ/MCQ distribution.
+============================================================
+5. PALI (পালি)
+Subject Code: 124
+Correction
+The correct subject code is 124, not 123.
+
+Full Marks: 100
+Assessment Type: Written Examination
+
+Marks Distribution:
+Follow the NCTB-prescribed Pali examination structure for SSC 2026.
+
+The available SSC 2026 marks-distribution document does not provide a separate item-by-item marks breakdown.
+
+Do not invent a CQ/MCQ distribution.
+============================================================
+6. ARTS AND CRAFTS (চারু ও কারুকলা)
+Subject Code: 148
+Full Marks: 100
+Assessment Type: Written / Drawing / Practical
+
+THEORETICAL / DRAWING PART: 75 MARKS
+1. Subject-based / Descriptive Drawing: 15
+2. Line Drawing: 10
+3. Design and Colouring: 15
+4. Descriptive Section: 20
+The above individually specified components total 60 marks. The remaining 15 marks must be checked against the complete official question-pattern document before configuring the detailed component breakdown.
+
+IMPORTANT:
+The 2026 practical examination instructions also specify drawing materials and examination arrangements. Do not assume that the entire subject is a conventional CQ + MCQ examination.
+============================================================
+7. MUSIC (সংগীত)
+Subject Code: 149
+Full Marks: 100
+Assessment Type: Written + Practical
+
+THEORETICAL PART: 30 MARKS
+
+Short-answer Questions: 10
+- 8 questions will be provided.
+- Answer any 5.
+- 5 × 2 = 10.
+Descriptive Questions: 20
+- 4 questions will be provided.
+- Answer any 2.
+- 2 × 10 = 20.
+PRACTICAL PART: 70 MARKS
+
+1. Performance of two Khayal compositions: 20
+- 2 × 10 = 20.
+2. Demonstration of Tala with hand movements and proper presentation: 10
+
+3. Performance of four subject-based songs: 40
+- 4 × 10 = 40.
+Total: 100
+
+The theoretical and practical examinations are conducted on separate dates.
+============================================================
+8. PHYSICAL EDUCATION, HEALTH SCIENCE AND SPORTS
+(শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা)
+Subject Code: 147
+Full Marks: 50 (SSC 2026 regular candidates)
+Assessment Type: Continuous / School-Based Assessment
+
+NCTB 2026 Assessment Distribution:
+
+THEORETICAL / CONTINUOUS ASSESSMENT: 20 MARKS
+
+Investigative Work / Project / Assignment: 10
+Class Assessment: 10
+
+PRACTICAL ASSESSMENT: 30 MARKS
+
+Participation in Sports: 20
+Sports Performance: 10
+
+Total: 50
+
+Important:
+The 2026 examination-board instructions specify submission of continuous-assessment marks for regular candidates. Do not automatically treat this as a conventional written SSC examination.
+============================================================
+9. CAREER EDUCATION (ক্যারিয়ার শিক্ষা)
+Subject Code: 156
+Full Marks: 50
+Assessment Type: Continuous / School-Based Assessment
+
+THEORETICAL / CONTINUOUS ASSESSMENT: 30 MARKS
+
+Basic Tasks: 10
+Class Assessment: 20
+
+PRACTICAL ASSESSMENT: 20 MARKS
+
+Practical Work / Assignment / Exercise / Project: 20
+
+Total: 50
+
+Important:
+At least 5 basic tasks must be assessed.
+At least 2 class assessments must be conducted. The highest assessment mark is considered.
+============================================================
+10. BASIC TRADE (বেসিক ট্রেড)
+Subject Code: Depends on the approved trade curriculum and applicable board rules.
+Full Marks: 100
+Assessment Type: According to the approved trade curriculum.
+
+Marks Distribution:
+Follow the applicable NCTB and Education Board examination instructions for the approved trade.
+
+The available SSC 2026 marks-distribution document does not specify a separate CQ/MCQ/practical breakdown for Basic Trade.
+
+Do not invent a marks distribution.
+============================================================
+IMPORTANT CORRECTIONS
+1. Agriculture Studies (134): SSC 2026 uses CQ 40 + Short-answer 10 + MCQ 25 + Practical 25. The older 50 + 25 + 25 distribution should not be used for this revised pattern.
+
+2. Home Science (151): SSC 2026 uses the same 75-mark theoretical and 25-mark practical structure.
+
+3. Sanskrit: Correct code is 123, not 122.
+
+4. Pali: Correct code is 124, not 123.
+
+5. Music (149): 30 marks theoretical + 70 marks practical.
+
+6. Physical Education (147): 50 marks for regular SSC 2026 candidates, assessed continuously.
+
+7. Career Education (156): 50 marks, assessed through continuous and school-based assessment.
+
+8. Arts and Crafts (148): Do not invent the missing 15-mark component in the detailed breakdown.
+
+9. Arabic, Sanskrit, Pali and Basic Trade: The available general 2026 marks-distribution document does not provide their detailed component-wise allocation.
+
+10. Not every subject above is automatically eligible as a fourth subject for every group or institution. Verify the approved subject combination.
+
+============================================================
+PART 7: SSC GRADING SYSTEM
+============================================================
+
+Marks Range: 80–100
+Letter Grade: A+
+Grade Point: 5.00
+
+Marks Range: 70–79
+Letter Grade: A
+Grade Point: 4.00
+
+Marks Range: 60–69
+Letter Grade: A-
+Grade Point: 3.50
+
+Marks Range: 50–59
+Letter Grade: B
+Grade Point: 3.00
+
+Marks Range: 40–49
+Letter Grade: C
+Grade Point: 2.00
+
+Marks Range: 33–39
+Letter Grade: D
+Grade Point: 1.00
+
+Marks Range: 00–32
+Letter Grade: F
+Grade Point: 0.00
+
+Minimum Passing Marks: 33%
+Minimum Passing Grade: D
+Failing Grade: F
+Grade Point for F: 0.00
+
+IMPORTANT PASSING RULES:
+
+33% is the conventional minimum passing threshold.
+
+However, subjects with separate theory, MCQ and practical components may have separate minimum passing requirements.
+
+The system must enforce the applicable component-wise passing rules where specified by the official examination regulations.
+
+Fourth-subject GPA bonus must be calculated separately according to the applicable Education Board rules.
+
+============================================================
+PART 8: IMPORTANT IMPLEMENTATION RULES
+============================================================
+
+1. Classes 6–8 and Classes 9–10 must have separate curriculum and assessment configurations.
+
+2. Never apply SSC subject codes or SSC marks distributions automatically to Classes 6–8.
+
+3. Every curriculum configuration must have an academic year, examination year and effective date.
+
+4. Every subject must have separately configurable assessment components.
+
+5. The total of all assessment components must equal the subject's full marks.
+
+
+10. Compulsory, group-specific, religion-specific, elective and optional subjects must be managed separately.
+
+11. Every student must have an explicitly configured subject combination.
+
+12. Validate group eligibility before assigning subjects.
+
+13. Optional subjects must be explicitly selected by students or administrators.
+
+14. Maintain historical curriculum configurations so that changes in future NCTB rules do not modify previous examination results.

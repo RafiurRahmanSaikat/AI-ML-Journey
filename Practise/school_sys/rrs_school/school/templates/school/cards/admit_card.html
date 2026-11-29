@@ -1,0 +1,8 @@
+{% extends "school/cards/base.html" %}{% block css %}.half{height:134mm;border:1px dashed #999;padding:6mm;margin-bottom:4mm}{% endblock %}
+{% block body %}{% for it in items %}{% if forloop.counter0|divisibleby:2 %}<div class="sheet">{% endif %}
+<div class="half">{% include "school/cards/_head.html" %}<h2 class="title">Admit Card — {{ exam.name|default:"" }}{% if not exam %}<span class="fill">&nbsp;</span>{% endif %} {{ session.name }}</h2>
+<div class="kv"><b>Name</b><span class="fill l">{{ it.s.name }}</span><b>Student ID</b><span class="fill">{{ it.s.student_id }}</span><b>Class / Section / Roll</b><span><span class="fill s">{{ it.e.school_class.name }}</span> / <span class="fill s">{{ it.e.section.name }}</span> / <span class="fill s">{{ it.e.roll|default_if_none:"" }}</span> {% if it.e.group %}· {{ it.e.group.name }}{% endif %}</span></div>
+<table class="tb" style="margin-top:6px"><tr><th>Code</th><th class="l">Subject</th><th>Exam date</th><th>Time</th></tr>
+{% for s in it.subjects %}<tr><td>{{ s.code }}</td><td class="l">{{ s.name }}</td><td></td><td></td></tr>{% empty %}{% for i in "123456789" %}<tr><td>&nbsp;</td><td class="l"></td><td></td><td></td></tr>{% endfor %}{% endfor %}</table>
+<div class="sign"><div>Class Teacher</div><div>Head Master</div></div></div>
+{% if forloop.counter|divisibleby:2 or forloop.last %}</div>{% endif %}{% endfor %}{% endblock %}

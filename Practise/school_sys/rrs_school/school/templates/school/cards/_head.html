@@ -1,0 +1,1 @@
+<div class="head">{% if cfg.logo %}<img src="{{ cfg.logo.url }}" alt="">{% else %}<div class="lg">RRS</div>{% endif %}<div><h1>{{ cfg.name }}</h1><p>{% if cfg.name_bn %}{{ cfg.name_bn }} · {% endif %}EIIN: {{ cfg.ein }} · Estd. {{ cfg.estd }} · {{ cfg.location }}{% if cfg.address %} · {{ cfg.address }}{% endif %}{% if cfg.phone %} · {{ cfg.phone }}{% endif %}</p></div></div>

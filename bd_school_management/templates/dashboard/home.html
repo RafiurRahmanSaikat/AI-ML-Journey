@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block header_title %}
+  Dashboard Overview
+{% endblock %}
+
+{% block content %}
+  <div class="space-y-6">
+    <!-- Stat Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Total Students</p>
+          <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ total_students }}</h3>
+        </div>
+        <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
+          <i class="fa-solid fa-user-graduate text-xl"></i>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Total Staff</p>
+          <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ total_staff }}</h3>
+        </div>
+        <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+          <i class="fa-solid fa-chalkboard-user text-xl"></i>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Fee Memos Issued</p>
+          <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ total_fees }}</h3>
+        </div>
+        <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+          <i class="fa-solid fa-receipt text-xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Links Card -->
+    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-xs">
+      <h3 class="text-base font-bold text-gray-800 mb-2">Welcome to Bangladesh School Management System</h3>
+      <p class="text-sm text-gray-600 mb-4">Manage Classes 6 to 10, NCTB component-based grading, cash fee collections, and generate official PDF cards seamlessly.</p>
+      <div class="flex space-x-4">
+        <a href="{% url 'student_list' %}" class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700">View Students & Cards</a>
+        <a href="{% url 'fee_list' %}" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50">View Cash Fee Memos</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

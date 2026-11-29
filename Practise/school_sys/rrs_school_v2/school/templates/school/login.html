@@ -1,0 +1,8 @@
+{% load static %}<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · {{ school.name }}</title><link rel="stylesheet" href="{% static 'school/app.css' %}"></head>
+<body><div class="login"><form class="box" method="post">{% csrf_token %}
+<div style="display:flex;gap:12px;align-items:center;margin-bottom:18px"><div class="logo" style="background:var(--brand);color:#fff;width:48px;height:48px">{% if school.logo %}<img src="{{ school.logo.url }}" alt="">{% else %}RRS{% endif %}</div><div><b>{{ school.name }}</b><div class="muted" style="font-size:12px">School management system</div></div></div>
+{% if form.errors %}<div class="msg error">Wrong username or password.</div>{% endif %}
+<div class="f"><label>Username</label><input class="inp" name="username" autofocus autocomplete="username" required></div>
+<div class="f"><label>Password</label><input class="inp" type="password" name="password" autocomplete="current-password" required></div>
+<input type="hidden" name="next" value="{{ next }}"><button class="btn p" style="width:100%">Sign in</button>
+<p class="muted" style="font-size:11px;margin-top:14px">First run: <b>admin</b> / <b>password123</b></p></form></div></body></html>

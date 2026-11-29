@@ -1,0 +1,3 @@
+{% extends "school/base.html" %}{% block heading %}{% if obj %}Edit {{ obj.name }}{% else %}Add staff{% endif %}{% endblock %}
+{% block content %}<form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}<div class="fgrid">{% include "school/_form.html" %}</div>
+{% if not obj or not obj.user %}<label><input type="checkbox" name="create_login" value="1"> Create a login (password: password123)</label>{% endif %}<br><div class="row"><button class="btn pri">Save</button><a class="btn" href="{% url 'staff' %}">Cancel</a>{% if obj %}</div></form><form method="post" action="{% url 'staff_delete' obj.id %}" onsubmit="return confirm('Delete?')">{% csrf_token %}<button class="btn bad sm">Delete</button></form>{% else %}</div></form>{% endif %}{% endblock %}

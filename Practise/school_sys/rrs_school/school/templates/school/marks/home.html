@@ -1,0 +1,3 @@
+{% extends "school/base.html" %}{% block h1 %}Mark entry · {{ active_session.name }}{% endblock %}
+{% block content %}<p class="muted">Pick an exam. All subjects of the class open in one Excel-like window; group, religion and optional-subject rules enable only the right cells per student.</p>
+<div class="grid g3">{% for r in rows %}<a href="{% url 'marks_grid' r.exam.pk %}" class="card" style="color:inherit;text-decoration:none"><b>{{ r.exam.name }}</b><div class="muted">Class {{ r.exam.school_class }}</div><div class="bar" style="margin:10px 0 4px"><i style="width:{{ r.pct }}%"></i></div><small class="muted">{{ r.entered }} / {{ r.expected }} subject sheets · {{ r.pct }}%</small></a>{% empty %}<p>No exams in this session.</p>{% endfor %}</div>{% endblock %}

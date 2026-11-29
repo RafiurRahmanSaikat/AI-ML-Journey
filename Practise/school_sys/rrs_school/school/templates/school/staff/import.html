@@ -1,0 +1,3 @@
+{% extends "school/base.html" %}{% block heading %}Import teachers &amp; staff{% endblock %}
+{% block content %}<div class="grid g2"><form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}<h2>Upload</h2>{% include "school/_form.html" %}<label><input type="checkbox" name="create_users" value="1" checked> Create logins (password: password123)</label><br><button class="btn pri">Import</button></form>
+<div class="card"><h2>Templates</h2><a class="btn" href="{% url 'staff_template' %}?fmt=xlsx">Excel template</a> <a class="btn" href="{% url 'staff_template' %}?fmt=csv">CSV template</a></div></div>{% include "school/_report.html" %}{% endblock %}

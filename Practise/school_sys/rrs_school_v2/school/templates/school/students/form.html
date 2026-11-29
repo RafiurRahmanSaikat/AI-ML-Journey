@@ -1,0 +1,16 @@
+{% extends "school/base.html" %}{% block h1 %}{% if student %}Edit {{ student.name }}{% else %}Add student{% endif %}{% endblock %}
+{% block content %}<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<div class="card"><h2>Placement in session {{ active_session.name }}</h2><div class="formgrid">{% for f in ef %}{% include "school/partials/field.html" %}{% endfor %}</div>{{ ef.non_field_errors }}</div>
+<div class="card"><h2>Student information</h2><div class="formgrid">{% for f in sf %}{% include "school/partials/field.html" %}{% endfor %}</div>{{ sf.non_field_errors }}</div>
+<button class="btn p">Save student</button> <a class="btn" href="{% url 'student_list' %}">Cancel</a></form>
+{{ meta|json_script:"meta" }}
+<script>
+const meta=JSON.parse(document.getElementById('meta').textContent);
+const cls=document.getElementById('id_e-school_class'),sec=document.getElementById('id_e-section'),grp=document.getElementById('id_e-group');
+function sync(){const c=cls.value;
+ [...sec.options].forEach(o=>{if(o.value){o.hidden=meta.sections[o.value]!=c;if(o.hidden&&o.selected)sec.value=''}});
+ const allowed=(meta.groups[c]||[]).map(String);
+ [...grp.options].forEach(o=>{if(o.value){o.hidden=!allowed.includes(o.value);if(o.hidden&&o.selected)grp.value=''}});
+ grp.closest('.f').style.display=allowed.length?'':'none';}
+cls.addEventListener('change',sync);sync();
+</script>{% endblock %}

@@ -1,0 +1,7 @@
+{% load school_tags %}{% include "school/documents/_head.html" %}<div class="title"><span>Transfer certificate</span></div>
+<p style="text-align:right">T.C. no.: {% if serial %}{{ serial }}{% else %}<span class="blank" style="min-width:14ch"></span>{% endif %} &nbsp; Date: {% if blank %}<span class="blank" style="min-width:14ch"></span>{% else %}{{ today|date:"d F Y" }}{% endif %}</p>
+<dl class="f" style="margin-top:14px"><dt>Student's name</dt><dd>{{ it.student.name }}</dd><dt>Student ID / Reg. no.</dt><dd>{% if it.student %}{{ it.student.student_id }} / {{ it.student.registration_no }}{% endif %}</dd><dt>Father's name</dt><dd>{{ it.student.father_name }}</dd><dt>Mother's name</dt><dd>{{ it.student.mother_name }}</dd>
+<dt>Date of birth</dt><dd>{{ it.student.dob|date:"d F Y" }}</dd><dt>Address</dt><dd>{{ it.student.address }}</dd><dt>Date of admission</dt><dd>{{ it.student.admission_date|date:"d F Y" }}</dd>
+<dt>Class last studied</dt><dd>{% if it.enr %}{{ it.enr.school_class }}{% if it.enr.group %} ({{ it.enr.group }}){% endif %} · {{ session.name }}{% endif %}</dd><dt>Dues cleared</dt><dd></dd><dt>Last exam result</dt><dd></dd><dt>Date of leaving</dt><dd></dd><dt>Reason for leaving</dt><dd></dd><dt>Conduct</dt><dd></dd><dt>Transferred to</dt><dd></dd></dl>
+<p style="margin-top:14px;font-size:12px">Certified that the above particulars are correct according to the school register.</p>
+<div class="sign" style="margin-top:80px"><div>Prepared by</div><div>Checked by</div><div>Headmaster<br>{{ cfg.headmaster_name }}</div></div>

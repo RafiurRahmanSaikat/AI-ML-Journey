@@ -1,0 +1,4 @@
+{% extends "school/base.html" %}{% block h1 %}{{ title }}{% endblock %}
+{% block content %}<form method="post" enctype="multipart/form-data" class="card" style="max-width:900px">{% csrf_token %}
+<div class="formgrid">{% for f in form %}{% include "school/partials/field.html" %}{% endfor %}</div>
+<button class="btn p">Save</button> <a class="btn" href="{% url back %}">Cancel</a></form>{% endblock %}

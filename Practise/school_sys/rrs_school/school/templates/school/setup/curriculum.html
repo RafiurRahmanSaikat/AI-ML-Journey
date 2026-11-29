@@ -1,0 +1,11 @@
+{% extends "school/base.html" %}{% block h1 %}Curriculum · subjects per class{% endblock %}
+{% block content %}<div class="tabs">{% for c in classes %}<a href="?school_class={{ c.id }}" class="{% if cls.id == c.id %}on{% endif %}">{{ c.name }}</a>{% endfor %}</div>
+<form method="post" class="card">{% csrf_token %}<input type="hidden" name="school_class" value="{{ cls.id }}"><input type="hidden" name="do" value="save">
+<p class="muted">Untick <b>Enabled</b> to switch a subject off for this class/group. <b>Optional</b> subjects are 4th-subject candidates chosen per student.</p>
+<div class="tw"><table><tr><th>Code</th><th>Subject</th><th>Group</th><th>Enabled</th><th>Optional (4th)</th><th>Subject teacher</th><th></th></tr>
+{% for r in rows %}<tr><td class="mono">{{ r.subject.code }}</td><td>{{ r.subject.name }}</td><td>{{ r.group|default:"All" }}</td><td><input type="checkbox" name="en_{{ r.id }}" {% if r.is_enabled %}checked{% endif %}></td><td><input type="checkbox" name="opt_{{ r.id }}" {% if r.is_optional %}checked{% endif %}></td>
+<td><select name="t_{{ r.id }}"><option value="">—</option>{% for t in teachers %}<option value="{{ t.id }}" {% if r.teacher_id == t.id %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></td>
+<td><button class="btn s d" name="do" value="remove" formaction="?school_class={{ cls.id }}" onclick="this.form.insertAdjacentHTML('beforeend','<input type=hidden name=id value={{ r.id }}>')">Remove</button></td></tr>{% endfor %}</table></div>
+<p><button class="btn p">Save curriculum</button></p></form>
+<form method="post" class="card row">{% csrf_token %}<input type="hidden" name="school_class" value="{{ cls.id }}"><input type="hidden" name="do" value="add">
+<div><label>Add subject to {{ cls.name }}</label><select name="subject">{% for s in subjects %}<option value="{{ s.id }}">{{ s }}</option>{% endfor %}</select></div><div><label>Group</label><select name="group"><option value="">All groups</option>{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></div><button class="btn">Add</button></form>{% endblock %}

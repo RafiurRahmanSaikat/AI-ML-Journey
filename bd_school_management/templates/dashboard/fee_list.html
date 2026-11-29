@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block header_title %}
+  Cash Fee Collection & Memos
+{% endblock %}
+
+{% block content %}
+  <div class="bg-white rounded-xl border border-gray-200 shadow-xs overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+      <h3 class="font-bold text-gray-800">Fee Collection Records</h3>
+      <a href="/admin/finance/feecollection/add/" class="px-4 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700">+ Add Cash Memo</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-gray-50 text-gray-600 uppercase text-xs tracking-wider border-b border-gray-200">
+            <th class="py-3 px-6">Memo No</th>
+            <th class="py-3 px-6">Student Name</th>
+            <th class="py-3 px-6">Fee Type</th>
+            <th class="py-3 px-6">Amount</th>
+            <th class="py-3 px-6">Month</th>
+            <th class="py-3 px-6">Collected By</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 text-sm">
+          {% for fee in fees %}
+            <tr class="hover:bg-gray-50">
+              <td class="py-3 px-6 font-mono font-bold text-indigo-600">{{ fee.memo_number }}</td>
+              <td class="py-3 px-6 font-medium text-gray-900">{{ fee.student.full_name }}</td>
+              <td class="py-3 px-6 text-gray-600">{{ fee.fee_type }}</td>
+              <td class="py-3 px-6 font-semibold text-gray-800">৳ {{ fee.amount }}</td>
+              <td class="py-3 px-6 text-gray-600">{{ fee.month_for|default:'N/A' }}</td>
+              <td class="py-3 px-6 text-gray-600">{{ fee.collected_by }}</td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6" class="py-6 text-center text-gray-500">No cash fee collections recorded yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

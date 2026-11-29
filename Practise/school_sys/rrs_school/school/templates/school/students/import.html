@@ -1,0 +1,7 @@
+{% extends "school/base.html" %}{% block heading %}Import students{% endblock %}
+{% block content %}<div class="grid g2"><form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}<h2>Upload register → session {{ view_session.name }}</h2>
+<p class="muted small">CSV or Excel. Understands your register headers (ID, Roll, Name, Father Name, Mother Name, Class, Section, Date of Birth, Phone, Address) plus Gender, Blood Group, Birth Certificate No, Group, Previous School, Sponsor and more. Messy phones/dates are cleaned and reported. Existing students are updated, not duplicated.</p>
+{% include "school/_form.html" %}<div class="field"><label>Group for classes 9–10 when the file has none</label><select name="default_group" class="input"><option value="">Leave unset (assign later)</option>{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></div>
+<div class="field"><label>Section when the file has none (optional)</label><input class="input" name="default_section" maxlength="3" placeholder="A"></div><button class="btn pri">Import</button></form>
+<div class="card"><h2>Templates</h2><p class="muted small">Download a blank sheet with every column.</p><a class="btn" href="{% url 'student_template' %}?fmt=xlsx">Excel template</a> <a class="btn" href="{% url 'student_template' %}?fmt=csv">CSV template</a></div></div>
+{% include "school/_report.html" %}{% endblock %}

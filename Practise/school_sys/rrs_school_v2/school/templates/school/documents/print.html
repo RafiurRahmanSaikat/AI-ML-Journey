@@ -1,0 +1,31 @@
+{% load static school_tags %}<!doctype html><html><head><meta charset="utf-8"><title>{{ title }}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9edf3;font:13px/1.5 "Segoe UI",Roboto,Arial,"Noto Sans Bengali",sans-serif;color:#111}
+.bar{position:sticky;top:0;background:#12213d;color:#fff;padding:10px 18px;display:flex;gap:12px;align-items:center;z-index:9}.bar button,.bar a{background:#fff;color:#12213d;border:0;border-radius:6px;padding:6px 12px;font-weight:600;cursor:pointer;text-decoration:none}
+.msg{max-width:700px;margin:20px auto;padding:12px;border-radius:8px;background:#fff6e0}
+.sheet{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:14mm 16mm;position:relative;box-shadow:0 2px 14px #0002;page-break-after:always;overflow:hidden}
+.sheet.half{min-height:0}
+.hd{text-align:center;border-bottom:3px double #1f4e8c;padding-bottom:8px;margin-bottom:12px;display:flex;gap:14px;align-items:center;justify-content:center}
+.hd img,.hd .lg{width:64px;height:64px;object-fit:contain}.hd .lg{display:grid;place-items:center;background:#1f4e8c;color:#fff;font-weight:800;border-radius:50%;font-size:20px}
+.hd h1{margin:0;font-size:22px;color:#1f4e8c;letter-spacing:.5px}.hd p{margin:1px 0;font-size:11px;color:#444}
+.title{text-align:center;margin:8px 0 14px}.title span{display:inline-block;border:2px solid #1f4e8c;border-radius:20px;padding:4px 22px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1f4e8c}.subject-fulls td{text-align:center;font-size:10px;color:#1f3a5f}
+.blank{display:inline-block;border-bottom:1px dotted #333;height:1.1em;vertical-align:baseline}.line{border-bottom:1px dotted #333;height:26px}
+table.t{width:100%;border-collapse:collapse}table.t td,table.t th{border:1px solid #555;padding:4px 6px;font-size:12px}table.t th{background:#eef2f9}
+dl.f{display:grid;grid-template-columns:190px 1fr;gap:7px 10px;margin:0}dl.f dt{font-weight:600}dl.f dd{margin:0;border-bottom:1px dotted #777;min-height:20px}
+.photo{width:32mm;height:38mm;border:1px solid #444;display:grid;place-items:center;color:#777;font-size:11px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}
+.sign{display:flex;justify-content:space-between;margin-top:46px}.sign div{border-top:1px solid #333;min-width:46mm;text-align:center;padding-top:3px;font-size:12px}
+.para{font-size:15px;line-height:2;text-align:justify}
+.cards{display:flex;flex-wrap:wrap;gap:6mm;justify-content:flex-start;width:210mm;margin:14px auto;padding:10mm;background:#fff}
+.idc{width:86mm;height:54mm;border:1px solid #1f4e8c;border-radius:3mm;overflow:hidden;position:relative;background:#fff;page-break-inside:avoid;display:flex;flex-direction:column}
+.idc .top{background:#1f4e8c;color:#fff;padding:2mm 3mm;display:flex;gap:2mm;align-items:center}.idc .top .lg,.idc .top img{width:9mm;height:9mm;border-radius:50%;background:#fff;color:#1f4e8c;display:grid;place-items:center;font-weight:800;font-size:9px;object-fit:contain}
+.idc .top b{font-size:10px;line-height:1.1;display:block}.idc .top small{font-size:7px;opacity:.85}
+.idc .bd{display:flex;gap:3mm;padding:2.5mm 3mm;flex:1}.idc .ph{width:21mm;height:26mm;border:1px solid #1f4e8c;display:grid;place-items:center;font-size:7px;color:#777;overflow:hidden;flex:none}.idc .ph img{width:100%;height:100%;object-fit:cover}
+.idc .nm{font-weight:800;font-size:11px;color:#12213d;line-height:1.15;margin-bottom:1mm}.idc dl{margin:0;display:grid;grid-template-columns:15mm 1fr;font-size:8px;gap:.5mm 1mm}.idc dt{color:#555}.idc dd{margin:0;font-weight:600}
+.idc .ft{background:#eef2f9;font-size:7px;text-align:center;padding:1mm;color:#333;border-top:1px solid #1f4e8c}
+@media print{body{background:#fff}.bar,.msg{display:none}.sheet{margin:0;box-shadow:none}.cards{margin:0;width:auto}@page{size:A4;margin:0}}
+</style></head><body>
+<div class="bar"><b>{{ title }}{% if blank %} · blank{% endif %}</b><span style="flex:1"></span><a href="?{% if request.GET %}{{ request.GET.urlencode }}&{% endif %}" onclick="return false" aria-disabled="true">Preview</a><a href="{% url 'document_export' kind 'pdf' %}?{{ request.GET.urlencode }}">Save as PDF</a><a href="{% url 'document_export' kind 'xlsx' %}?{{ request.GET.urlencode }}">Save Excel</a><a href="{% url 'document_export' kind 'csv' %}?{{ request.GET.urlencode }}">Save CSV</a><a href="javascript:window.close()">Close</a></div>
+{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+{% if cards %}<div class="cards">{% for it in items %}{% include tpl %}{% endfor %}</div>
+{% else %}{% for it in items %}<div class="sheet">{% include tpl %}</div>{% endfor %}{% endif %}
+</body></html>

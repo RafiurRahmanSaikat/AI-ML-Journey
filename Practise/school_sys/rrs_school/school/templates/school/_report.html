@@ -1,0 +1,4 @@
+{% if report %}<div class="card"><h2>Import report</h2>
+<div class="row"><span class="pill ok">{{ report.created }} created</span><span class="pill">{{ report.updated }} updated</span>{% if report.skipped %}<span class="pill warn">{{ report.skipped }} skipped</span>{% endif %}<span class="pill warn">{{ report.warnings|length }} warnings</span><span class="pill bad">{{ report.errors|length }} errors</span></div>
+{% if report.errors %}<h3 style="margin-top:12px">Errors</h3><table class="t">{% for e in report.errors %}<tr><td class="n">row {{ e.row }}</td><td>{{ e.message }}</td></tr>{% endfor %}</table>{% endif %}
+{% if report.warnings %}<details style="margin-top:12px"><summary>Warnings ({{ report.warnings|length }}) — data was imported but cleaned</summary><table class="t">{% for e in report.warnings %}<tr><td class="n">row {{ e.row }}</td><td>{{ e.message }}</td></tr>{% endfor %}</table></details>{% endif %}</div>{% endif %}

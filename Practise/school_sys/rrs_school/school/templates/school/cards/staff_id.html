@@ -1,0 +1,7 @@
+{% extends "school/cards/id_card.html" %}
+{% block body %}{% for chunk in items %}{% if forloop.counter0|divisibleby:8 %}<div class="sheet"><div class="pg">{% endif %}
+<div class="id"><div class="top">{% if cfg.logo %}<img src="{{ cfg.logo.url }}">{% else %}<div class="lg" style="display:grid;place-items:center;color:#1f3a5f;font-weight:700;font-size:8px">RRS</div>{% endif %}<div><b>{{ cfg.name }}</b><small>EIIN {{ cfg.ein }} · STAFF IDENTITY CARD</small></div></div>
+<div class="bd"><div class="ph">{% if chunk.staff.photo %}<img src="{{ chunk.staff.photo.url }}">{% else %}PHOTO{% endif %}</div><div class="in"><div class="nm"><span class="fill l" style="min-width:48mm">{{ chunk.staff.name }}</span></div>
+<div><b>Post</b><span class="fill">{{ chunk.staff.designation }}</span></div><div><b>Emp. ID</b><span class="fill">{{ chunk.staff.employee_id }}</span></div><div><b>Blood</b><span class="fill s">{{ chunk.staff.blood_group }}</span></div><div><b>Mobile</b><span class="fill">{{ chunk.staff.mobile }}</span></div></div></div>
+{% if chunk.qr %}<img class="qr" src="{{ chunk.qr }}">{% endif %}<div class="ft"><span>Valid: {{ session.name }}</span><span>{{ cfg.headmaster_name }} · Head Master</span></div></div>
+{% if forloop.counter|divisibleby:8 or forloop.last %}</div></div>{% endif %}{% endfor %}{% endblock %}

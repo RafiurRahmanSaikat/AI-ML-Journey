@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}
+        BD School Management System
+      {% endblock %}
+    </title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body class="bg-gray-50 font-sans text-gray-900 antialiased">
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar -->
+      <aside class="hidden md:flex md:flex-shrink-0">
+        <div class="flex flex-col w-64 bg-indigo-900 text-white">
+          <div class="flex items-center justify-center h-16 bg-indigo-950 px-4">
+            <span class="text-lg font-bold tracking-wider">BD SCHOOL MS</span>
+          </div>
+          <div class="flex flex-col flex-grow px-4 py-4 space-y-1 overflow-y-auto">
+            <a href="{% url 'admin_dashboard' %}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg bg-indigo-800 text-white"><i class="fa-solid fa-house mr-3 w-5"></i> Dashboard</a>
+            <a href="{% url 'student_list' %}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-indigo-800 text-indigo-100"><i class="fa-solid fa-user-graduate mr-3 w-5"></i> Students & Cards</a>
+            <a href="{% url 'fee_list' %}" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-indigo-800 text-indigo-100"><i class="fa-solid fa-receipt mr-3 w-5"></i> Cash Fee Memos</a>
+            <a href="/admin/" class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-indigo-800 text-indigo-100"><i class="fa-solid fa-gear mr-3 w-5"></i> Django Admin</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <div class="flex flex-col flex-1 h-full overflow-hidden">
+        <header class="flex items-center justify-between h-16 bg-white border-b border-gray-200 px-6 shadow-xs">
+          <h1 class="text-lg font-semibold text-gray-800">
+            {% block header_title %}
+              Control Panel
+            {% endblock %}
+          </h1>
+          <div class="flex items-center space-x-3">
+            <span class="text-sm font-medium text-gray-600">Admin Portal</span>
+            <div class="h-8 w-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">A</div>
+          </div>
+        </header>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 p-6">
+          {% block content %}
+          {% endblock %}
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "school/base.html" %}{% load static %}{% block h1 %}{{ exam.name }} · Class {{ exam.school_class }} · {{ exam.session }}{% endblock %}
+{% block content %}
+<div class="gridbar">
+<button type="button" class="btn s mark-controls-toggle" id="toggle-mark-controls">Hide controls</button>
+<div class="card mark-controls" id="mark-controls" style="margin-bottom:8px;padding:10px 12px">
+ <form method="get" class="row" style="margin-bottom:8px"><div style="max-width:160px"><label>Section</label><select name="section" onchange="this.form.submit()"><option value="">All sections</option>{% for s in sections %}<option value="{{ s.id }}" {% if sel_section == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select></div>
+ {% if groups %}<div style="max-width:170px"><label>Group</label><select name="group" onchange="this.form.submit()"><option value="">All groups</option>{% for g in groups %}<option value="{{ g.id }}" {% if sel_group == g.id|stringformat:"s" %}selected{% endif %}>{{ g.name }}</option>{% endfor %}</select></div>{% endif %}
+ <div class="status" style="flex:1" id="status">Loading…</div>
+ <button type="button" class="btn" id="toggle-identity">Hide student details</button><button type="button" class="btn" id="toggle-tools">Hide tools</button>
+ <button type="button" class="btn p" id="save">Save (Ctrl+S)</button><a class="btn" href="{% url 'result_detail' exam.pk %}">Result</a></form>
+ <div class="tools" id="mark-tools">
+  <div><label>Subject</label><select id="f-subj"></select></div>
+  <div><label>Component</label><select id="f-comp"><option value="">All components</option><option value="cq">CQ / Written</option><option value="short">Short / Desc.</option><option value="mcq">MCQ</option><option value="practical">Practical</option><option value="other">Other</option></select></div>
+  <div><label>Fill with</label><select id="f-mode"><option value="full">Full marks</option><option value="fixed">Fixed number</option><option value="pct">% of full marks</option><option value="rand">Random % range</option></select></div>
+  <div id="w-val"><label id="l-val">Value</label><input class="inp" id="f-val" type="number" step="0.5" value="0"></div>
+  <div id="w-rand" style="display:none"><label>Random % from – to</label><div style="display:flex;gap:4px"><input class="inp" id="f-rmin" type="number" value="55"><input class="inp" id="f-rmax" type="number" value="98"></div></div>
+  <div><label>Cells</label><select id="f-scope"><option value="empty">Only empty cells</option><option value="all">All cells</option><option value="sel">Selected cells only</option></select></div>
+  <div style="display:flex;gap:6px"><button class="btn" id="f-apply" type="button">Apply fill</button><button class="btn d" id="f-clear" type="button">Clear</button></div>
+  <div><button class="btn" id="f-random" type="button" title="Test only: random realistic marks for every cell">🎲 Random fill all (test)</button></div>
+ </div>
+ <div class="status" id="mark-tips" style="margin-top:6px">Tips: click / drag / Shift+click to select · Enter ↓ Arrows move · <b>A</b> = absent · Ctrl+D fill down · Ctrl+R fill right · paste from Excel works · double-click a column header = full marks · click a row number to select the row · Del clears</div>
+</div></div>
+<div class="sheet" id="sheet"></div>
+<div id="errs" class="card" style="margin-top:10px;display:none"></div>
+{{ exam.id|json_script:"exam-id" }}
+{% endblock %}
+{% block scripts %}<script>window.GRID={url:"{% url 'marks_data' exam.pk %}",save:"{% url 'marks_save' exam.pk %}",csrf:"{{ csrf_token }}",qs:"{{ request.META.QUERY_STRING|escapejs }}"};</script><script src="{% static 'school/marks.js' %}"></script>{% endblock %}

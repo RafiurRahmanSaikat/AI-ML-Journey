@@ -1,0 +1,15 @@
+{% extends "school/base.html" %}{% block h1 %}Dashboard · Session {{ active_session.name }}{% endblock %}
+{% block content %}
+<section class="dashboard-intro"><div><span class="intro-kicker">Good to see you</span><h2>School overview</h2><p>Keep attendance, exams, and student records moving from one calm workspace.</p></div><a class="btn p" href="{% url 'student_add' %}">+ Add student</a></section>
+<div class="grid g4 dashboard-stats">
+<div class="stat"><span class="stat-icon">ST</span><b>{{ stats.students }}</b><span>Students enrolled</span></div>
+<div class="stat"><span class="stat-icon green">TC</span><b>{{ stats.teachers }}</b><span>Teachers</span></div>
+<div class="stat"><span class="stat-icon amber">SF</span><b>{{ stats.staff }}</b><span>Staff</span></div>
+<div class="stat"><span class="stat-icon violet">EX</span><b>{{ stats.exams }}</b><span>Exams in session</span></div></div>
+{% if unenrolled %}<div class="banner">{{ unenrolled }} active students are not enrolled in {{ active_session.name }}. <a href="{% url 'student_list' %}?show=unenrolled">View</a> · <a href="{% url 'promote' %}">Promote</a></div>{% endif %}
+<div class="grid g2 dashboard-panels"><div class="card"><div class="section-title"><div><span class="section-kicker">Enrollment</span><h2>Classes</h2></div><a href="{% url 'student_list' %}">View all</a></div><div class="tw"><table><tr><th>Class</th><th>Students</th><th>Sections</th></tr>
+{% for r in per_class %}<tr><td><a href="{% url 'student_list' %}?school_class={{ r.cls.id }}">{{ r.cls.name }}</a></td><td>{{ r.count }}</td><td>{{ r.sections }}</td></tr>{% endfor %}</table></div></div>
+<div class="card"><div class="section-title"><div><span class="section-kicker">Assessment</span><h2>Mark entry progress</h2></div><a href="{% url 'marks_home' %}">Open marks</a></div><div class="tw"><table><tr><th>Exam</th><th>Class</th><th>Entered</th><th></th></tr>
+{% for r in exams %}<tr><td>{{ r.exam.name }}</td><td>{{ r.exam.school_class }}</td><td><div class="bar"><i style="width:{{ r.pct }}%"></i></div><small class="muted">{{ r.pct }}%</small></td><td>{% if user.can_enter_marks %}<a class="btn s" href="{% url 'marks_grid' r.exam.id %}">Enter</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="4" class="muted">No exams yet.</td></tr>{% endfor %}</table></div></div></div>
+<div class="card quick-actions"><div class="section-title"><div><span class="section-kicker">Shortcuts</span><h2>Quick actions</h2></div></div><div class="row"><a class="btn p" href="{% url 'student_import' %}">Import students (CSV / Excel)</a><a class="btn" href="{% url 'teacher_import' %}">Import teachers &amp; staff</a><a class="btn" href="{% url 'marks_home' %}">Enter marks</a><a class="btn" href="{% url 'results_home' %}">View results</a><a class="btn" href="{% url 'documents' %}">Print cards</a></div></div>
+{% endblock %}

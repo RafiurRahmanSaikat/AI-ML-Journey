@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>{{ meta.label }} · {{ cfg.name }}</title>
+<style>
+@page{size:A4;margin:10mm}*{box-sizing:border-box}
+body{margin:0;background:#e9edf3;color:#111;font:12px/1.45 "Noto Sans Bengali","Segoe UI",system-ui,Arial,sans-serif}
+.bar{position:sticky;top:0;background:#14213a;color:#cfd9ea;padding:8px 16px;display:flex;gap:12px;align-items:center;z-index:9}.bar button,.bar a{background:#2f5db3;color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;text-decoration:none;font:inherit}
+.sheet{background:#fff;width:210mm;min-height:297mm;margin:12px auto;padding:10mm;box-shadow:0 2px 10px #0003;page-break-after:always;position:relative}
+.sheet:last-child{page-break-after:auto}
+.fill{display:inline-block;min-width:38mm;border-bottom:1px dotted #555;padding:0 3px;font-weight:600;vertical-align:bottom;min-height:1.3em}
+.fill.s{min-width:18mm}.fill.l{min-width:80mm}
+.head{display:flex;gap:10px;align-items:center;justify-content:center;text-align:center;border-bottom:2px solid #1f3a5f;padding-bottom:6px;margin-bottom:8px}
+.head img,.head .lg{width:56px;height:56px;object-fit:contain}.head .lg{border:1px solid #1f3a5f;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1f3a5f}
+.head h1{margin:0;font-size:20px;color:#1f3a5f}.head p{margin:0;font-size:11px;color:#444}
+h2.title{text-align:center;margin:10px 0;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:#1f3a5f}
+table.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border:1px solid #555;padding:4px 6px;text-align:center}.tb th{background:#eef2f8}.tb td.l,.tb th.l{text-align:left}
+.sign{display:flex;justify-content:space-between;margin-top:46px}.sign div{border-top:1px solid #333;padding-top:3px;min-width:45mm;text-align:center;font-size:11px}
+.kv{display:grid;grid-template-columns:42mm 1fr;gap:6px 8px;margin:4px 0}.kv b{font-weight:600;color:#333}
+.photo{width:32mm;height:38mm;border:1px solid #555;display:grid;place-items:center;color:#888;font-size:10px;overflow:hidden}
+@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;box-shadow:none;width:auto;min-height:0;padding:0}}
+{% block css %}{% endblock %}
+</style></head><body>
+<div class="bar"><b>{{ meta.label }}</b><span>{% if blank %}Blank form{% else %}{{ items|length }} item(s){% endif %} · {{ meta.note }}</span><span style="flex:1"></span><button onclick="window.print()">Print / Save as PDF</button></div>
+{% block body %}{% endblock %}
+</body></html>

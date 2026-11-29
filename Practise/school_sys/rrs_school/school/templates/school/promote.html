@@ -1,0 +1,4 @@
+{% extends "school/base.html" %}{% block heading %}Promote into {{ target.name }}{% endblock %}
+{% block content %}<form method="post" class="card" style="max-width:560px">{% csrf_token %}<p>Copy <b>{{ count }}</b> students of session <b>{{ source.name }}</b> into <b>{{ target.name }}</b>, one class up. Class Ten students are marked <i>passed out</i>. Nothing in {{ source.name }} changes.</p>
+<label><input type="checkbox" name="only_passed" value="1"> Only students who passed the Annual (Test for class 10) exam of {{ source.name }}</label><br>
+<label><input type="checkbox" name="keep_roll" value="1"> Keep the same roll numbers</label><br><div class="row"><button class="btn pri">Promote</button><a class="btn" href="{% url 'sessions' %}">Cancel</a></div></form>{% endblock %}

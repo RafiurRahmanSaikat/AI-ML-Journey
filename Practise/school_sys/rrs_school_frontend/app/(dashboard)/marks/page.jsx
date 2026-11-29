@@ -1,0 +1,2 @@
+import SectionPage, { EmptyTable } from "@/components/ui/SectionPage";
+export default function MarksPage() { return <SectionPage eyebrow="Academic" title="Mark entry" description="Open an exam to use the full-width, Excel-like mark sheet with roll-sorted students and optional identity columns." action="Choose exam"><EmptyTable columns={["Exam", "Class", "Section", "Students", "Progress"]} /></SectionPage>; }

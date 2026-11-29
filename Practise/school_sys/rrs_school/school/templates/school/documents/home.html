@@ -1,0 +1,28 @@
+{% extends "school/base.html" %}{% block h1 %}Cards &amp; certificates{% endblock %}
+{% block content %}<form id="docform" class="card" onsubmit="return false"><p class="muted">Every document can be generated <b>for one person</b>, for a <b>whole class / section / group</b>, or as a <b>blank</b> form. It opens print-ready; use Print → Save as PDF.</p>
+<div class="formgrid"><div class="f"><label>Document</label><select id="kind">{% for k,v in kinds.items %}<option value="{{ k }}" data-scope="{{ v.1 }}">{{ v.0 }}</option>{% endfor %}</select></div>
+<div class="f" id="w-exam"><label>Exam (admit card / report card)</label><select id="exam"><option value="">—</option>{% for e in exams %}<option value="{{ e.id }}" data-class="{{ e.school_class_id }}">{{ e.name }} · {{ e.school_class }}</option>{% endfor %}</select></div>
+<div class="f" id="w-class"><label>Class</label><select id="cls"><option value="">All classes</option>{% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+<div class="f" id="w-sec"><label>Section</label><select id="sec"><option value="">All sections</option>{% for s in sections %}<option value="{{ s.id }}" data-class="{{ s.school_class_id }}">{{ s }}</option>{% endfor %}</select></div>
+<div class="f" id="w-grp"><label>Group</label><select id="grp"><option value="">All groups</option>{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></div>
+<div class="f" id="w-stu"><label>Single student (optional)</label><select id="stu"><option value="">Everyone in the selection</option></select></div>
+<div class="f" id="w-tea" style="display:none"><label>Single staff member (optional)</label><select id="tea"><option value="">All staff</option>{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }} · {{ t.designation }}</option>{% endfor %}</select></div>
+<div class="f"><label>Serial no. (certificates)</label><input class="inp" id="serial"></div>
+<div class="f"><label>Blank copies</label><input class="inp" type="number" id="copies" value="1" min="1" max="50"></div></div>
+<div class="row"><button class="btn p" id="go">Open selected</button><button class="btn" id="goblank">Open blank form</button></div></form>{% endblock %}
+{% block scripts %}<script>
+const $=s=>document.querySelector(s);
+async function loadStu(){const q=new URLSearchParams();if($('#cls').value)q.set('school_class',$('#cls').value);if($('#sec').value)q.set('section',$('#sec').value);if($('#grp').value)q.set('group',$('#grp').value);
+ const r=await fetch("{% url 'students_json' %}?"+q);const d=await r.json();$('#stu').innerHTML='<option value="">Everyone in the selection</option>'+d.map(x=>`<option value="${x.id}">${x.label}</option>`).join('');}
+function scope(){const s=$('#kind').selectedOptions[0].dataset.scope;$('#w-exam').style.display=s==='exam'?'':'none';['w-class','w-sec','w-grp','w-stu'].forEach(i=>$('#'+i).style.display=s==='staff'?'none':'');$('#w-tea').style.display=s==='staff'?'':'none';}
+$('#kind').onchange=scope;scope();['cls','sec','grp'].forEach(i=>$('#'+i).onchange=loadStu);loadStu();
+$('#exam').onchange=()=>{const c=$('#exam').selectedOptions[0].dataset.class;if(c){$('#cls').value=c;loadStu()}};
+function open_(blank){const q=new URLSearchParams();const s=$('#kind').selectedOptions[0].dataset.scope;
+ if(blank){q.set('blank','1');q.set('copies',$('#copies').value||1);}
+ if(s==='exam'&&$('#exam').value)q.set('exam',$('#exam').value);
+ if(!blank&&s==='staff'){if($('#tea').value)q.set('teacher',$('#tea').value);}
+ else if(!blank){for(const [k,i] of [['school_class','cls'],['section','sec'],['group','grp'],['student','stu']])if($('#'+i).value)q.set(k,$('#'+i).value);}
+ if($('#serial').value)q.set('serial',$('#serial').value);
+ window.open("{% url 'document' 'KIND' %}".replace('KIND',$('#kind').value)+'?'+q,'_blank');}
+$('#go').onclick=()=>open_(false);$('#goblank').onclick=()=>open_(true);
+</script>{% endblock %}

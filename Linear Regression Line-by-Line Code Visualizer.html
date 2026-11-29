@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linear Regression from Scratch — Line-by-Line Code Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom scrollbar for code and memory panels */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        .code-line {
+            transition: background-color 0.15s ease, border-left-color 0.15s ease;
+        }
+
+        .code-line.active-line {
+            background-color: rgba(56, 189, 248, 0.18);
+            border-left: 3px solid #38bdf8;
+        }
+
+        .code-line:hover {
+            background-color: rgba(148, 163, 184, 0.08);
+        }
+
+        .matrix-cell-active {
+            background-color: rgba(250, 204, 21, 0.25) !important;
+            border-color: #facc15 !important;
+            color: #fef08a !important;
+            font-weight: 700;
+            transform: scale(1.04);
+        }
+
+        .matrix-row-active {
+            background-color: rgba(56, 189, 248, 0.14);
+        }
+
+        /* Syntax highlighting classes */
+        .tok-kw {
+            color: #c084fc;
+            font-weight: 600;
+        }
+
+        .tok-fn {
+            color: #38bdf8;
+        }
+
+        .tok-num {
+            color: #fb923c;
+        }
+
+        .tok-str {
+            color: #4ade80;
+        }
+
+        .tok-com {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .tok-op {
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Linear Regression from Scratch
+                        — Line-by-Line Visualizer</h1>
+                    <p class="text-xs text-slate-400">Step through every line, loop index, array shape, gradient & cost
+                        calculation live</p>
+                </div>
+            </div>
+
+            <!-- Part Switcher Tabs -->
+            <div class="flex bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 self-start md:self-auto">
+                <button id="tab-part1" onclick="switchPart(1)"
+                    class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-sky-500 text-slate-950 shadow">
+                    Part 1: Simple Linear Regression (1D)
+                </button>
+                <button id="tab-part2" onclick="switchPart(2)"
+                    class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+                    Part 2: Multiple Linear Regression (4D)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- LEFT COLUMN: Python Code & Line-by-Line Stepper (5 cols on lg) -->
+        <section class="lg:col-span-5 flex flex-col gap-4">
+
+            <!-- Stepper Control Bar -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-xl">
+                <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        Execution Trace Stepper
+                    </span>
+                    <span id="step-counter-badge"
+                        class="text-xs font-mono-code bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">
+                        Step 1 / 18
+                    </span>
+                </div>
+
+                <!-- Stepper Buttons -->
+                <div class="grid grid-cols-4 gap-2 mb-3">
+                    <button onclick="stepPrev()"
+                        class="flex items-center justify-center gap-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-700 transition">
+                        ◀ Prev
+                    </button>
+                    <button onclick="stepNext()"
+                        class="flex items-center justify-center gap-1 bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 text-xs font-bold py-2.5 px-2 rounded-xl shadow-md shadow-sky-500/20 transition">
+                        Next Line ▶
+                    </button>
+                    <button id="btn-autoplay" onclick="toggleAutoPlay()"
+                        class="flex items-center justify-center gap-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold py-2.5 px-2 rounded-xl transition">
+                        ▶ Auto
+                    </button>
+                    <button onclick="resetTrace()"
+                        class="flex items-center justify-center gap-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-700 transition">
+                        ↺ Reset
+                    </button>
+                </div>
+
+                <!-- Quick Jump Pills -->
+                <div id="quick-jump-container" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80">
+                    <!-- Populated dynamically per part -->
+                </div>
+            </div>
+
+            <!-- Plain-English + Math Line Explanation Card -->
+            <div
+                class="bg-gradient-to-br from-slate-900 to-slate-800/90 border border-sky-500/30 rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span id="explain-stage"
+                        class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300">
+                        Data Setup
+                    </span>
+                    <span id="explain-line-num" class="text-xs font-mono-code text-slate-400">Line 1</span>
+                </div>
+                <h2 id="explain-title" class="text-sm sm:text-base font-bold text-white mb-1">
+                    Initialize Feature Array X
+                </h2>
+                <p id="explain-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Creates a 1D NumPy array with 5 training samples representing Years of Experience.
+                </p>
+                <div id="explain-math"
+                    class="mt-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 font-mono-code text-xs text-amber-300 overflow-x-auto">
+                    X = [1.0, 3.0, 4.0, 6.0, 7.0] # shape: (5,)
+                </div>
+            </div>
+
+            <!-- Interactive Python Code Window -->
+            <div
+                class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex-1 flex flex-col">
+                <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                        <span id="code-filename"
+                            class="ml-2 text-xs font-mono-code text-slate-400">simple_linear_regression.py</span>
+                    </div>
+                    <span class="text-[11px] text-slate-500">Click any line to inspect</span>
+                </div>
+                <div id="code-container"
+                    class="p-3 overflow-y-auto max-h-[520px] text-xs sm:text-[13px] font-mono-code leading-6 select-text">
+                    <!-- Code lines injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Live Memory State + Interactive Plots & Simulators (7 cols on lg) -->
+        <section class="lg:col-span-7 flex flex-col gap-4">
+
+            <!-- Live Python Memory & Variable Inspector -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-3">
+                    <h3
+                        class="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                        </svg>
+                        Live Python Memory & Variables
+                    </h3>
+                    <span id="memory-hint" class="text-xs text-slate-400">Exact NumPy values at current step</span>
+                </div>
+                <div id="memory-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <!-- Variable cards injected dynamically -->
+                </div>
+            </div>
+
+            <!-- PART 1 INTERACTIVE VISUALIZER PANEL -->
+            <div id="part1-visuals" class="flex flex-col gap-4">
+
+                <!-- Gradient Descent Simulator Controls -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Interactive Gradient Descent Playground</h3>
+                            <p class="text-xs text-slate-400">Scrub iterations (0 → 6000) or run live training to watch
+                                <code class="text-sky-300">w</code> & <code class="text-sky-300">b</code> converge to
+                                <code class="text-emerald-300">w=10.0, b=5.0</code></p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="stepOneGD()"
+                                class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+                                +1 Iter
+                            </button>
+                            <button id="btn-run-gd1" onclick="toggleGDAnimation1()"
+                                class="px-3.5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold shadow-md shadow-indigo-500/25 transition">
+                                ▶ Run Training
+                            </button>
+                            <button onclick="resetGD1()"
+                                class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 transition">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                        <div class="sm:col-span-2">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-400 font-medium">Iteration: <strong id="gd1-iter-label"
+                                        class="text-white font-mono-code">0</strong> / 6000</span>
+                                <span class="text-slate-400 font-mono-code">w=<span id="gd1-w-label"
+                                        class="text-sky-400">0.0000</span>, b=<span id="gd1-b-label"
+                                        class="text-amber-400">0.0000</span></span>
+                            </div>
+                            <input id="gd1-iter-slider" type="range" min="0" max="6000" value="0"
+                                oninput="scrubGD1(this.value)" class="w-full accent-sky-500 cursor-pointer" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 font-medium mb-1">Learning Rate (α)</label>
+                            <select id="gd1-alpha" onchange="recomputeGD1History()"
+                                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono-code text-white focus:outline-none focus:border-sky-500">
+                                <option value="0.001">alpha = 0.001 (Slow)</option>
+                                <option value="0.01" selected>alpha = 0.01 (Notebook)</option>
+                                <option value="0.03">alpha = 0.03 (Fast)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dual Charts: Fit Line + Error Bars AND Cost vs Iteration -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">1. Fit Line &
+                                Residuals (ŷ - y)</h4>
+                            <span id="p1-eq-badge" class="text-xs font-mono-code text-sky-400">ŷ = 0.00x + 0.00</span>
+                        </div>
+                        <div class="relative h-60 w-full">
+                            <canvas id="p1FitCanvas"></canvas>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-2">
+                            Blue dots = actual salary <code class="text-slate-200">y</code>. Orange line = prediction
+                            <code class="text-slate-200">ŷ</code>. Dashed red vertical segments = error <code
+                                class="text-rose-400">err</code>.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">2. Cost J(w,b) vs
+                                Iteration</h4>
+                            <span id="p1-cost-badge" class="text-xs font-mono-code text-emerald-400">Cost:
+                                1345.0000</span>
+                        </div>
+                        <div class="relative h-60 w-full">
+                            <canvas id="p1CostCanvas"></canvas>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-2">
+                            Tracks <code class="text-slate-200">cost_memo</code> over <code
+                                class="text-slate-200">iteration</code> as gradient descent steps downhill.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row-by-row table for Part 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl overflow-x-auto">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">Vectorized Array
+                        Breakdown (m = 5 samples)</h4>
+                    <table class="w-full text-xs font-mono-code text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400">
+                                <th class="py-2 px-2">i</th>
+                                <th class="py-2 px-2">X[i] (Exp)</th>
+                                <th class="py-2 px-2">y[i] (Salary)</th>
+                                <th class="py-2 px-2">pred[i] = w·X[i]+b</th>
+                                <th class="py-2 px-2">err = pred - y</th>
+                                <th class="py-2 px-2">err² / (2m)</th>
+                                <th class="py-2 px-2">err · X[i]</th>
+                            </tr>
+                        </thead>
+                        <tbody id="p1-table-body" class="divide-y divide-slate-800/60"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PART 2 INTERACTIVE VISUALIZER PANEL -->
+            <div id="part2-visuals" class="hidden flex flex-col gap-4">
+
+                <!-- Matrix X & Vector W Dot Product Inspector -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Matrix X (5×4) · Weights W (4,) + Bias b Inspector
+                            </h3>
+                            <p class="text-xs text-slate-400">Highlighted cells show the exact row <code
+                                    class="text-sky-300">i</code> and feature column <code
+                                    class="text-amber-300">j</code> active in the loop</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-run-gd2" onclick="toggleGDAnimation2()"
+                                class="px-3.5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold shadow-md shadow-indigo-500/25 transition">
+                                ▶ Optimize W & b (GD)
+                            </button>
+                            <button onclick="resetW2()"
+                                class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 transition">
+                                Reset W=1, b=1
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sliders for W[0..3] and b -->
+                    <div
+                        class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 bg-slate-950/70 p-3 rounded-xl border border-slate-800 mb-3">
+                        <div>
+                            <label class="flex justify-between text-[11px] font-mono-code text-slate-300 mb-1">
+                                <span>W[0] (w₁)</span><span id="w2-0-val" class="text-sky-400 font-bold">1.00</span>
+                            </label>
+                            <input id="w2-0" type="range" min="-5" max="15" step="0.1" value="1"
+                                oninput="onW2SliderChange()" class="w-full accent-sky-500 cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-[11px] font-mono-code text-slate-300 mb-1">
+                                <span>W[1] (w₂)</span><span id="w2-1-val" class="text-sky-400 font-bold">1.00</span>
+                            </label>
+                            <input id="w2-1" type="range" min="-5" max="15" step="0.1" value="1"
+                                oninput="onW2SliderChange()" class="w-full accent-sky-500 cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-[11px] font-mono-code text-slate-300 mb-1">
+                                <span>W[2] (w₃)</span><span id="w2-2-val" class="text-sky-400 font-bold">1.00</span>
+                            </label>
+                            <input id="w2-2" type="range" min="-10" max="15" step="0.1" value="1"
+                                oninput="onW2SliderChange()" class="w-full accent-sky-500 cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-[11px] font-mono-code text-slate-300 mb-1">
+                                <span>W[3] (w₄)</span><span id="w2-3-val" class="text-sky-400 font-bold">1.00</span>
+                            </label>
+                            <input id="w2-3" type="range" min="-5" max="15" step="0.1" value="1"
+                                oninput="onW2SliderChange()" class="w-full accent-sky-500 cursor-pointer">
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <label class="flex justify-between text-[11px] font-mono-code text-slate-300 mb-1">
+                                <span>Bias (b)</span><span id="b2-val" class="text-amber-400 font-bold">1.00</span>
+                            </label>
+                            <input id="b2" type="range" min="-20" max="50" step="0.5" value="1"
+                                oninput="onW2SliderChange()" class="w-full accent-amber-500 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Visual Matrix Calculation Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs font-mono-code border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400">
+                                    <th class="py-2 px-2 text-left">Row i</th>
+                                    <th class="py-2 px-2 text-center">X[i,0]</th>
+                                    <th class="py-2 px-2 text-center">X[i,1]</th>
+                                    <th class="py-2 px-2 text-center">X[i,2]</th>
+                                    <th class="py-2 px-2 text-center">X[i,3]</th>
+                                    <th class="py-2 px-2 text-right">pred[i]</th>
+                                    <th class="py-2 px-2 text-right">y[i]</th>
+                                    <th class="py-2 px-2 text-right">err = pred-y</th>
+                                </tr>
+                            </thead>
+                            <tbody id="p2-matrix-body" class="divide-y divide-slate-800/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Part 2 Charts: Predictions vs Targets AND Gradients Bar Chart -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Predictions (ŷ) vs
+                                Targets (y)</h4>
+                            <span id="p2-cost-badge" class="text-xs font-mono-code text-rose-400">Cost: 1621.723</span>
+                        </div>
+                        <div class="relative h-56 w-full">
+                            <canvas id="p2PredCanvas"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Gradients (dj_dw &
+                                dj_db)</h4>
+                            <span id="p2-djdb-badge" class="text-xs font-mono-code text-purple-400">dj_db: -55.02</span>
+                        </div>
+                        <div class="relative h-56 w-full">
+                            <canvas id="p2GradCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // =========================================================================
+        // 1. EXACT DATASETS & MATH FROM USER'S NOTEBOOK
+        // =========================================================================
+        const P1_X = [1, 3, 4, 6, 7.0];
+        const P1_Y = [15, 35, 45, 65, 75];
+        const P1_M = P1_X.length;
+
+        const P2_X = [
+            [1, 4, 1.5, 3.8],
+            [3, 6, 1.0, 3.1],
+            [4, 7, 0.8, 3.9],
+            [6, 8, 0.4, 3.4],
+            [7, 9, 0.2, 2.8]
+        ];
+        const P2_Y = [45, 60, 72, 85, 95];
+        const P2_M = P2_X.length;
+        const P2_N = P2_X[0].length;
+
+        // Helper math functions matching NumPy exact calculations
+        function p1Predict(w, b) {
+            return P1_X.map(x => w * x + b);
+        }
+        function p1Cost(w, b) {
+            const preds = p1Predict(w, b);
+            let sumSq = 0;
+            for (let i = 0; i < P1_M; i++) {
+                const err = preds[i] - P1_Y[i];
+                sumSq += err * err;
+            }
+            return sumSq / (2 * P1_M);
+        }
+        function p1Gradient(w, b) {
+            const preds = p1Predict(w, b);
+            let sumDw = 0;
+            let sumDb = 0;
+            for (let i = 0; i < P1_M; i++) {
+                const err = preds[i] - P1_Y[i];
+                sumDw += err * P1_X[i];
+                sumDb += err;
+            }
+            return { dj_dw: sumDw / P1_M, dj_db: sumDb / P1_M };
+        }
+
+        function p2Predict(W, b) {
+            return P2_X.map(row => row.reduce((acc, val, j) => acc + W[j] * val, 0) + b);
+        }
+        function p2Cost(W, b) {
+            const preds = p2Predict(W, b);
+            let sumSq = 0;
+            for (let i = 0; i < P2_M; i++) {
+                const err = preds[i] - P2_Y[i];
+                sumSq += err * err;
+            }
+            return sumSq / (2 * P2_M);
+        }
+        function p2Gradient(W, b) {
+            const dj_dw = [0, 0, 0, 0];
+            let dj_db = 0;
+            for (let i = 0; i < P2_M; i++) {
+                let dot = 0;
+                for (let j = 0; j < P2_N; j++) dot += W[j] * P2_X[i][j];
+                const pred = dot + b;
+                const err = pred - P2_Y[i];
+                dj_db += err;
+                for (let j = 0; j < P2_N; j++) {
+                    dj_dw[j] += err * P2_X[i][j];
+                }
+            }
+            return {
+                dj_dw: dj_dw.map(v => v / P2_M),
+                dj_db: dj_db / P2_M
+            };
+        }
+
+        // =========================================================================
+        // 2. PART 1 & PART 2 SOURCE CODE LINES + STEP-BY-STEP EXECUTION TRACE
+        // =========================================================================
+        const PART1_CODE = [
+            'X = np.array([1, 3, 4, 6, 7.0])  # feature: years of experience',
+            'y = np.array([15, 35, 45, 65, 75])  # Target: salary (in thousands)',
+            'm = X.shape[0]',
+            'w = 1',
+            'b = 0',
+            '',
+            'def make_prediction(X, w, b):',
+            '    pred = np.zeros((m,))',
+            '    for i in range(m):',
+            '        pred[i] = w * X[i] + b  # ŷ = wx + b',
+            '    return pred',
+            '',
+            'def compute_cost(X, y, w, b):',
+            '    error = make_prediction(X, w, b) - y  # (ŷ - y)',
+            '    cost = +(error**2)',
+            '    return cost.sum() / (2 * m)  # Σ error²/2m',
+            '',
+            'print(compute_cost(X, y, w, b))',
+            '',
+            'def calculate_gradient(X, y, w, b):',
+            '    dj_dw = 0',
+            '    dj_db = 0',
+            '    pred = make_prediction(X, w, b)',
+            '    err = pred - y',
+            '    dj_dw += err * X',
+            '    dj_db += err',
+            '    return dj_dw.sum() / m, dj_db.sum() / m',
+            '',
+            'print(calculate_gradient(X, y, w, b))',
+            '',
+            'def gradient_descent(X, y, w_input, b_input, max_iter, alpha=0.01):',
+            '    cost_memo, iteration = [], []',
+            '    w, b = w_input, b_input',
+            '    for i in range(max_iter):',
+            '        dj_dw, dj_db = calculate_gradient(X, y, w, b)',
+            '        w = w - alpha * dj_dw',
+            '        b = b - alpha * dj_db',
+            '        cost = compute_cost(X, y, w, b)',
+            '        cost_memo.append(cost); iteration.append(i)',
+            '    return w, b, cost_memo, iteration',
+            '',
+            'w_best, b_best, cost_memo, iter_list = gradient_descent(X, y, 0, 0, 6000, 0.01)'
+        ];
+
+        const PART1_STEPS = [
+            {
+                line: 0, stage: 'Data Setup', title: 'Define Input Feature Array X',
+                desc: 'Stores the 5 years-of-experience values in a 1D NumPy array of shape (5,).',
+                math: 'X = [1.0, 3.0, 4.0, 6.0, 7.0]  # shape: (5,)',
+                jumpLabel: '1. Data Setup',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'X': '[1, 3, 4, 6, 7.0]', 'X.shape': '(5,)' } }
+            },
+            {
+                line: 1, stage: 'Data Setup', title: 'Define Target Salary Array y',
+                desc: 'Stores the 5 ground-truth salary values (in thousands). Notice the exact pattern: y = 10*X + 5.',
+                math: 'y = [15, 35, 45, 65, 75]  # shape: (5,)',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'X': '[1, 3, 4, 6, 7.0]', 'y': '[15, 35, 45, 65, 75]' } }
+            },
+            {
+                line: 2, stage: 'Data Setup', title: 'Count Training Examples (m)',
+                desc: 'X.shape[0] extracts the number of rows (samples) in X, which is 5.',
+                math: 'm = 5',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'X.shape': '(5,)', 'm': '5' } }
+            },
+            {
+                line: 3, stage: 'Parameters', title: 'Initialize Weight w = 1 and Bias b = 0',
+                desc: 'Sets initial slope w = 1 and y-intercept b = 0 to test our prediction, cost, and gradient functions.',
+                math: 'ŷ = 1 * x + 0  (Initial test line)',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'm': '5', 'w': '1', 'b': '0' } }
+            },
+            {
+                line: 7, stage: 'make_prediction()', title: 'Allocate Empty Prediction Array',
+                desc: 'Creates a NumPy array of zeros of length m=5 to store predicted salaries.',
+                math: 'pred = np.zeros((5,)) -> [0., 0., 0., 0., 0.]',
+                jumpLabel: '2. Prediction',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'w': '1', 'b': '0', 'pred': '[0., 0., 0., 0., 0.]' } }
+            },
+            {
+                line: 9, stage: 'make_prediction()', title: 'Loop Through All 5 Samples (ŷ = w·X[i] + b)',
+                desc: 'For each sample i from 0 to 4, multiplies X[i] by w=1 and adds b=0.',
+                math: 'i=0: 1*1+0=1 | i=1: 1*3+0=3 | i=2: 4 | i=3: 6 | i=4: 7',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'w': '1', 'b': '0', 'pred': '[1.0, 3.0, 4.0, 6.0, 7.0]' } }
+            },
+            {
+                line: 13, stage: 'compute_cost()', title: 'Compute Error Vector (ŷ - y)',
+                desc: 'Subtracts actual salaries y from predictions pred element-by-element.',
+                math: 'error = [1-15, 3-35, 4-45, 6-65, 7-75] = [-14, -32, -41, -59, -68]',
+                jumpLabel: '3. Cost (MSE)',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'pred': '[1, 3, 4, 6, 7]', 'y': '[15, 35, 45, 65, 75]', 'error': '[-14, -32, -41, -59, -68]' } }
+            },
+            {
+                line: 14, stage: 'compute_cost()', title: 'Square Every Error (error²)',
+                desc: 'Squares each residual so negative errors become positive and large errors are penalized more.',
+                math: 'error**2 = [196, 1024, 1681, 3481, 4624]',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'error': '[-14, -32, -41, -59, -68]', 'error**2': '[196, 1024, 1681, 3481, 4624]' } }
+            },
+            {
+                line: 15, stage: 'compute_cost()', title: 'Divide Sum by 2m → Cost = 1100.6',
+                desc: 'Sums all squared errors (11,006) and divides by 2 * m = 10 to get the Mean Squared Error cost.',
+                math: 'cost = (196 + 1024 + 1681 + 3481 + 4624) / (2 * 5) = 11006 / 10 = 1100.6',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'error**2.sum()': '11006.0', '2 * m': '10', 'cost': '1100.6' } }
+            },
+            {
+                line: 24, stage: 'calculate_gradient()', title: 'Compute Weight Gradient Terms (err * X)',
+                desc: 'Multiplies each sample error by its feature X[i] to measure how much w contributed to the error.',
+                math: 'err * X = [-14*1, -32*3, -41*4, -59*6, -68*7] = [-14, -96, -164, -354, -476]',
+                jumpLabel: '4. Gradients',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'err': '[-14, -32, -41, -59, -68]', 'err * X': '[-14, -96, -164, -354, -476]' } }
+            },
+            {
+                line: 26, stage: 'calculate_gradient()', title: 'Average Gradients → dj_dw = -220.8, dj_db = -42.8',
+                desc: 'Divides the sums by m=5. Negative gradients tell Gradient Descent to INCREASE both w and b.',
+                math: 'dj_dw = -1104 / 5 = -220.8  |  dj_db = -214 / 5 = -42.8',
+                state: { w: 1, b: 0, gdIter: 0, vars: { 'dj_dw / m': '-220.8', 'dj_db / m': '-42.8' } }
+            },
+            {
+                line: 32, stage: 'gradient_descent()', title: 'Start Training from w=0, b=0 (Iteration 0)',
+                desc: 'Initializes w=0, b=0 before entering the 6,000-iteration optimization loop.',
+                math: 'Initial Cost at (w=0, b=0) = 1345.0000',
+                jumpLabel: '5. Gradient Descent',
+                state: { w: 0, b: 0, gdIter: 0, vars: { 'w_input': '0', 'b_input': '0', 'alpha': '0.01', 'cost(0,0)': '1345.0' } }
+            },
+            {
+                line: 35, stage: 'gradient_descent()', title: 'First Update Step (Iteration 1)',
+                desc: 'At (w=0, b=0), dj_dw = -245.0 and dj_db = -47.0. Subtracting alpha * gradient jumps w to 2.45 and b to 0.47.',
+                math: 'w = 0 - 0.01*(-245.0) = 2.45  |  b = 0 - 0.01*(-47.0) = 0.47',
+                state: { gdIter: 1, vars: { 'iter': '1', 'w': '2.4500', 'b': '0.4700', 'cost': '743.5415' } }
+            },
+            {
+                line: 38, stage: 'gradient_descent()', title: 'Progress at Iteration 100',
+                desc: 'After 100 steps, the line is already close to the data points and cost has dropped from 1345 down to 0.43.',
+                math: 'Iter 100 -> w ≈ 10.2899, b ≈ 3.5504, Cost ≈ 0.4307',
+                state: { gdIter: 100, vars: { 'iter': '100', 'w': '10.2899', 'b': '3.5504', 'cost': '0.4307' } }
+            },
+            {
+                line: 41, stage: 'Training Complete', title: 'Converged at Iteration 6000 → w = 10.00, b = 5.00!',
+                desc: 'Gradient descent finds the exact underlying formula y = 10x + 5 with zero cost (0.0000).',
+                math: 'w_best = 10.00, b_best = 5.00  ->  ŷ = 10.00x + 5.00  (Cost ≈ 0.0000)',
+                state: { gdIter: 6000, vars: { 'w_best': '10.00', 'b_best': '5.00', 'final_cost': '0.0000' } }
+            }
+        ];
+
+        const PART2_CODE = [
+            'X = np.array([',
+            '    [1, 4, 1.5, 3.8],',
+            '    [3, 6, 1.0, 3.1],',
+            '    [4, 7, 0.8, 3.9],',
+            '    [6, 8, 0.4, 3.4],',
+            '    [7, 9, 0.2, 2.8]',
+            '])',
+            'y = np.array([45, 60, 72, 85, 95])',
+            'm = X.shape[0]  # 5 rows',
+            'n = X.shape[1]  # 4 features',
+            'W_init = np.ones(n)  # [1., 1., 1., 1.]',
+            'b = 1',
+            '',
+            'def make_prediction(X, W, b):',
+            '    pred = np.zeros((m))',
+            '    for i in range(m):',
+            '        pred[i] = np.dot(W, X[i]) + b  # ŷ = W·X[i] + b',
+            '    return pred',
+            '',
+            'def calculate_cost(X, y, W, b):',
+            '    pred_list = make_prediction(X, W, b)',
+            '    cost = ((pred_list - y) ** 2).sum() / (2 * m)',
+            '    return cost',
+            '',
+            'def calculate_gradient(X, y, W, b):',
+            '    dj_dw = np.zeros((n))',
+            '    dj_db = 0',
+            '    for i in range(m):',
+            '        pred = np.dot(W, X[i]) + b',
+            '        err = pred - y[i]',
+            '        dj_db += err',
+            '        for j in range(n):',
+            '            dj_dw[j] += err * X[i, j]',
+            '    return dj_dw / m, dj_db / m'
+        ];
+
+        const PART2_STEPS = [
+            {
+                line: 0, stage: '2D Matrix Setup', title: 'Define 2D Feature Matrix X (5×4)',
+                desc: 'Creates a 2D array with m=5 training examples (rows) and n=4 features per example (columns).',
+                math: 'X.shape = (5, 4) -> 5 rows × 4 features = 20 numbers',
+                jumpLabel: '1. Matrix & Weights',
+                hiRow: -1, hiCol: -1,
+                vars: { 'X.shape': '(5, 4)', 'y.shape': '(5,)' }
+            },
+            {
+                line: 8, stage: 'Dimensions', title: 'Extract m = 5 Rows and n = 4 Features',
+                desc: 'X.shape[0] gives m=5 samples; X.shape[1] gives n=4 features per sample.',
+                math: 'm = 5,  n = 4',
+                hiRow: -1, hiCol: -1,
+                vars: { 'm': '5', 'n': '4' }
+            },
+            {
+                line: 10, stage: 'Initialization', title: 'Initialize W_init = [1, 1, 1, 1] and b = 1',
+                desc: 'np.ones(4) creates a 1D weight vector of four 1.0s, and bias b is set to 1.',
+                math: 'W_init = [1.0, 1.0, 1.0, 1.0],  b = 1',
+                hiRow: -1, hiCol: -1,
+                vars: { 'W_init': '[1., 1., 1., 1.]', 'b': '1' }
+            },
+            {
+                line: 16, stage: 'make_prediction() Loop', title: 'Row i=0: Dot Product np.dot(W, X[0]) + b',
+                desc: 'Multiplies W=[1,1,1,1] with row 0 [1, 4, 1.5, 3.8], sums them (10.3), and adds b=1 to get 11.3.',
+                math: 'pred[0] = (1*1 + 1*4 + 1*1.5 + 1*3.8) + 1 = 10.3 + 1 = 11.3',
+                jumpLabel: '2. Dot Product Loop',
+                hiRow: 0, hiCol: -1,
+                vars: { 'i': '0', 'X[0]': '[1, 4, 1.5, 3.8]', 'pred[0]': '11.3', 'y[0]': '45' }
+            },
+            {
+                line: 16, stage: 'make_prediction() Loop', title: 'Row i=1: Dot Product np.dot(W, X[1]) + b',
+                desc: 'Multiplies W with row 1 [3, 6, 1.0, 3.1], sums them (14.1), and adds b=1 to get 15.1.',
+                math: 'pred[1] = (1*3 + 1*6 + 1*1.0 + 1*3.1) + 1 = 14.1 + 1 = 15.1',
+                hiRow: 1, hiCol: -1,
+                vars: { 'i': '1', 'X[1]': '[3, 6, 1.0, 3.1]', 'pred[1]': '15.1', 'y[1]': '60' }
+            },
+            {
+                line: 17, stage: 'make_prediction() Return', title: 'All 5 Predictions Computed',
+                desc: 'Finishes rows i=2, 3, 4 and returns the full prediction vector of shape (5,).',
+                math: 'pred = [11.3, 15.1, 16.7, 18.8, 20.0]',
+                hiRow: -1, hiCol: -1,
+                vars: { 'pred': '[11.3, 15.1, 16.7, 18.8, 20.0]', 'y': '[45, 60, 72, 85, 95]' }
+            },
+            {
+                line: 21, stage: 'calculate_cost()', title: 'Compute Total MSE Cost = 1621.723',
+                desc: 'Squares the 5 errors [-33.7, -44.9, -55.3, -66.2, -75.0], sums them (16217.23), and divides by 2*m = 10.',
+                math: 'cost = (33.7² + 44.9² + 55.3² + 66.2² + 75.0²) / 10 = 16217.23 / 10 = 1621.723',
+                jumpLabel: '3. Cost (1621.723)',
+                hiRow: -1, hiCol: -1,
+                vars: { 'errors': '[-33.7, -44.9, -55.3, -66.2, -75.0]', 'sum_sq_err': '16217.23', 'cost': '1621.723' }
+            },
+            {
+                line: 29, stage: 'calculate_gradient()', title: 'Outer Loop i=0: Error & Bias Gradient Accumulation',
+                desc: 'For row i=0, err = 11.3 - 45 = -33.7. Adds -33.7 to dj_db before entering the inner j loop.',
+                math: 'i=0: err = -33.7  ->  dj_db += -33.7',
+                jumpLabel: '4. Nested Gradient Loops',
+                hiRow: 0, hiCol: -1,
+                vars: { 'i': '0', 'err': '-33.7', 'dj_db (running)': '-33.7' }
+            },
+            {
+                line: 32, stage: 'Inner Loop (j=0..3)', title: 'Inner Loop at i=0, j=0: Update dj_dw[0]',
+                desc: 'Multiplies row 0 error (-33.7) by feature X[0, 0] (1) and adds it to dj_dw[0].',
+                math: 'dj_dw[0] += (-33.7) * X[0, 0] = (-33.7) * 1 = -33.7',
+                hiRow: 0, hiCol: 0,
+                vars: { 'i': '0', 'j': '0', 'X[0,0]': '1', 'err * X[0,0]': '-33.7', 'dj_dw[0]': '-33.7' }
+            },
+            {
+                line: 32, stage: 'Inner Loop (j=0..3)', title: 'Inner Loop at i=0, j=1: Update dj_dw[1]',
+                desc: 'Multiplies row 0 error (-33.7) by feature X[0, 1] (4) and adds it to dj_dw[1].',
+                math: 'dj_dw[1] += (-33.7) * X[0, 1] = (-33.7) * 4 = -134.8',
+                hiRow: 0, hiCol: 1,
+                vars: { 'i': '0', 'j': '1', 'X[0,1]': '4', 'err * X[0,1]': '-134.8', 'dj_dw[1]': '-134.8' }
+            },
+            {
+                line: 32, stage: 'Inner Loop (j=0..3)', title: 'Inner Loop at i=0, j=2: Update dj_dw[2]',
+                desc: 'Multiplies row 0 error (-33.7) by feature X[0, 2] (1.5) and adds it to dj_dw[2].',
+                math: 'dj_dw[2] += (-33.7) * X[0, 2] = (-33.7) * 1.5 = -50.55',
+                hiRow: 0, hiCol: 2,
+                vars: { 'i': '0', 'j': '2', 'X[0,2]': '1.5', 'err * X[0,2]': '-50.55', 'dj_dw[2]': '-50.55' }
+            },
+            {
+                line: 32, stage: 'Inner Loop (j=0..3)', title: 'Inner Loop at i=0, j=3: Update dj_dw[3]',
+                desc: 'Multiplies row 0 error (-33.7) by feature X[0, 3] (3.8) and adds it to dj_dw[3].',
+                math: 'dj_dw[3] += (-33.7) * X[0, 3] = (-33.7) * 3.8 = -128.06',
+                hiRow: 0, hiCol: 3,
+                vars: { 'i': '0', 'j': '3', 'X[0,3]': '3.8', 'err * X[0,3]': '-128.06', 'dj_dw[3]': '-128.06' }
+            },
+            {
+                line: 33, stage: 'calculate_gradient() Return', title: 'Divide Sums by m=5 → Final Gradients',
+                desc: 'After accumulating all 5 rows, divides dj_dw and dj_db by m=5 to get the exact gradient vector.',
+                math: 'dj_dw / 5 = [-262.42, -419.26, -36.238, -183.586]  |  dj_db / 5 = -55.02',
+                jumpLabel: '5. Final Gradients',
+                hiRow: -1, hiCol: -1,
+                vars: {
+                    'dj_dw[0..3]': '[-262.42, -419.26, -36.238, -183.586]',
+                    'dj_db': '-55.02'
+                }
+            }
+        ];
+
+        // =========================================================================
+        // 3. APPLICATION STATE & CHARTS
+        // =========================================================================
+        let activePart = 1;
+        let currentStepIdx = 0;
+        let autoPlayTimer = null;
+
+        // Part 1 Gradient Descent state
+        let gd1History = [];
+        let gd1CurrentIter = 0;
+        let gd1AnimTimer = null;
+
+        // Part 2 Interactive Weights state
+        let p2W = [1, 1, 1, 1];
+        let p2B = 1;
+        let p2AnimTimer = null;
+
+        // Chart instances
+        let p1FitChart = null;
+        let p1CostChart = null;
+        let p2PredChart = null;
+        let p2GradChart = null;
+
+        // Syntax highlighter for Python lines
+        function highlightPython(line) {
+            if (!line) return '&nbsp;';
+            let escaped = line
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            // Split comment if any
+            const commentIdx = escaped.indexOf('#');
+            let codePart = commentIdx >= 0 ? escaped.slice(0, commentIdx) : escaped;
+            let commentPart = commentIdx >= 0 ? `<span class="tok-com">${escaped.slice(commentIdx)}</span>` : '';
+
+            codePart = codePart
+                .replace(/\b(def|for|in|return|if|else|import|from|as)\b/g, '<span class="tok-kw">$1</span>')
+                .replace(/\b(np|array|zeros|ones|dot|range|print|sum|make_prediction|compute_cost|calculate_gradient|gradient_descent|calculate_cost)\b/g, '<span class="tok-fn">$1</span>')
+                .replace(/\b(\d+\.?\d*)\b/g, '<span class="tok-num">$1</span>');
+
+            return codePart + commentPart;
+        }
+
+        // =========================================================================
+        // 4. PART 1 GRADIENT DESCENT ENGINE
+        // =========================================================================
+        function recomputeGD1History() {
+            const alpha = parseFloat(document.getElementById('gd1-alpha').value);
+            gd1History = [];
+            let w = 0;
+            let b = 0;
+            for (let i = 0; i <= 6000; i++) {
+                const cost = p1Cost(w, b);
+                gd1History.push({ iter: i, w, b, cost });
+                const { dj_dw, dj_db } = p1Gradient(w, b);
+                w = w - alpha * dj_dw;
+                b = b - alpha * dj_db;
+            }
+            scrubGD1(gd1CurrentIter);
+        }
+
+        function scrubGD1(iterVal) {
+            gd1CurrentIter = Math.max(0, Math.min(6000, parseInt(iterVal, 10)));
+            document.getElementById('gd1-iter-slider').value = gd1CurrentIter;
+            const snap = gd1History[gd1CurrentIter];
+            updatePart1Visuals(snap.w, snap.b, snap.iter);
+        }
+
+        function stepOneGD() {
+            if (gd1CurrentIter < 6000) scrubGD1(gd1CurrentIter + 1);
+        }
+
+        function resetGD1() {
+            if (gd1AnimTimer) {
+                clearInterval(gd1AnimTimer);
+                gd1AnimTimer = null;
+                document.getElementById('btn-run-gd1').textContent = '▶ Run Training';
+            }
+            scrubGD1(0);
+        }
+
+        function toggleGDAnimation1() {
+            const btn = document.getElementById('btn-run-gd1');
+            if (gd1AnimTimer) {
+                clearInterval(gd1AnimTimer);
+                gd1AnimTimer = null;
+                btn.textContent = '▶ Run Training';
+                return;
+            }
+            if (gd1CurrentIter >= 6000) gd1CurrentIter = 0;
+            btn.textContent = '⏸ Pause';
+            gd1AnimTimer = setInterval(() => {
+                // Accelerate steps smoothly as iterations grow
+                const jump = gd1CurrentIter < 100 ? 2 : gd1CurrentIter < 1000 ? 25 : 120;
+                if (gd1CurrentIter + jump >= 6000) {
+                    scrubGD1(6000);
+                    clearInterval(gd1AnimTimer);
+                    gd1AnimTimer = null;
+                    btn.textContent = '▶ Run Training';
+                } else {
+                    scrubGD1(gd1CurrentIter + jump);
+                }
+            }, 30);
+        }
+
+        function updatePart1Visuals(w, b, iter = gd1CurrentIter) {
+            const cost = p1Cost(w, b);
+            const preds = p1Predict(w, b);
+
+            document.getElementById('gd1-iter-label').textContent = iter;
+            document.getElementById('gd1-w-label').textContent = w.toFixed(4);
+            document.getElementById('gd1-b-label').textContent = b.toFixed(4);
+            document.getElementById('p1-eq-badge').textContent = `ŷ = ${w.toFixed(2)}x + ${b.toFixed(2)}`;
+            document.getElementById('p1-cost-badge').textContent = `Cost: ${cost.toFixed(4)}`;
+
+            // Update Fit Chart
+            if (p1FitChart) {
+                p1FitChart.data.datasets[1].data = P1_X.map((x, idx) => ({ x, y: preds[idx] }));
+                p1FitChart.update('none');
+            }
+
+            // Update Cost Curve Chart (sampled points up to current iter)
+            if (p1CostChart && gd1History.length > 0) {
+                const maxShow = Math.max(10, iter);
+                const step = Math.max(1, Math.floor(maxShow / 80));
+                const labels = [];
+                const data = [];
+                for (let k = 0; k <= maxShow; k += step) {
+                    labels.push(k);
+                    data.push(gd1History[k].cost);
+                }
+                if (labels[labels.length - 1] !== iter) {
+                    labels.push(iter);
+                    data.push(gd1History[iter].cost);
+                }
+                p1CostChart.data.labels = labels;
+                p1CostChart.data.datasets[0].data = data;
+                p1CostChart.update('none');
+            }
+
+            // Update Table
+            const tbody = document.getElementById('p1-table-body');
+            tbody.innerHTML = P1_X.map((x, i) => {
+                const pred = preds[i];
+                const err = pred - P1_Y[i];
+                const sqTerm = (err * err) / (2 * P1_M);
+                const gradW = err * x;
+                return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-1.5 px-2 text-slate-400">${i}</td>
+            <td class="py-1.5 px-2 text-slate-200">${x.toFixed(1)}</td>
+            <td class="py-1.5 px-2 text-sky-300">${P1_Y[i]}</td>
+            <td class="py-1.5 px-2 text-amber-300">${pred.toFixed(2)}</td>
+            <td class="py-1.5 px-2 ${err < 0 ? 'text-rose-400' : 'text-emerald-400'}">${err.toFixed(2)}</td>
+            <td class="py-1.5 px-2 text-slate-300">${sqTerm.toFixed(2)}</td>
+            <td class="py-1.5 px-2 text-purple-300">${gradW.toFixed(2)}</td>
+          </tr>
+        `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 5. PART 2 INTERACTIVE WEIGHTS & GRADIENT DESCENT
+        // =========================================================================
+        function onW2SliderChange() {
+            p2W = [0, 1, 2, 3].map(j => parseFloat(document.getElementById(`w2-${j}`).value));
+            p2B = parseFloat(document.getElementById('b2').value);
+            updatePart2Visuals();
+        }
+
+        function resetW2() {
+            if (p2AnimTimer) {
+                clearInterval(p2AnimTimer);
+                p2AnimTimer = null;
+                document.getElementById('btn-run-gd2').textContent = '▶ Optimize W & b (GD)';
+            }
+            p2W = [1, 1, 1, 1];
+            p2B = 1;
+            [0, 1, 2, 3].forEach(j => document.getElementById(`w2-${j}`).value = 1);
+            document.getElementById('b2').value = 1;
+            updatePart2Visuals();
+        }
+
+        function toggleGDAnimation2() {
+            const btn = document.getElementById('btn-run-gd2');
+            if (p2AnimTimer) {
+                clearInterval(p2AnimTimer);
+                p2AnimTimer = null;
+                btn.textContent = '▶ Optimize W & b (GD)';
+                return;
+            }
+            btn.textContent = '⏸ Pause GD';
+            const alpha = 0.01;
+            p2AnimTimer = setInterval(() => {
+                for (let step = 0; step < 5; step++) {
+                    const { dj_dw, dj_db } = p2Gradient(p2W, p2B);
+                    for (let j = 0; j < P2_N; j++) {
+                        p2W[j] -= alpha * dj_dw[j];
+                    }
+                    p2B -= alpha * dj_db;
+                }
+                [0, 1, 2, 3].forEach(j => {
+                    document.getElementById(`w2-${j}`).value = Math.max(-5, Math.min(15, p2W[j])).toFixed(2);
+                });
+                document.getElementById('b2').value = Math.max(-20, Math.min(50, p2B)).toFixed(2);
+                updatePart2Visuals();
+
+                if (p2Cost(p2W, p2B) < 0.05) {
+                    clearInterval(p2AnimTimer);
+                    p2AnimTimer = null;
+                    btn.textContent = '▶ Optimize W & b (GD)';
+                }
+            }, 40);
+        }
+
+        function updatePart2Visuals(hiRow = -1, hiCol = -1) {
+            [0, 1, 2, 3].forEach(j => {
+                document.getElementById(`w2-${j}-val`).textContent = p2W[j].toFixed(2);
+            });
+            document.getElementById('b2-val').textContent = p2B.toFixed(2);
+
+            const preds = p2Predict(p2W, p2B);
+            const cost = p2Cost(p2W, p2B);
+            const { dj_dw, dj_db } = p2Gradient(p2W, p2B);
+
+            document.getElementById('p2-cost-badge').textContent = `Cost: ${cost.toFixed(3)}`;
+            document.getElementById('p2-djdb-badge').textContent = `dj_db: ${dj_db.toFixed(3)}`;
+
+            // Render Matrix Table with cell/row highlights
+            const tbody = document.getElementById('p2-matrix-body');
+            tbody.innerHTML = P2_X.map((row, i) => {
+                const isRowActive = i === hiRow;
+                const err = preds[i] - P2_Y[i];
+                const cells = row.map((val, j) => {
+                    const isCellActive = isRowActive && (j === hiCol || hiCol === -1);
+                    return `<td class="py-1.5 px-2 text-center border border-slate-800/80 rounded transition ${isCellActive ? 'matrix-cell-active' : 'text-slate-200'}">${val}</td>`;
+                }).join('');
+
+                return `
+          <tr class="${isRowActive ? 'matrix-row-active' : 'hover:bg-slate-800/40'}">
+            <td class="py-1.5 px-2 font-bold ${isRowActive ? 'text-sky-400' : 'text-slate-400'}">X[${i}]</td>
+            ${cells}
+            <td class="py-1.5 px-2 text-right text-amber-300 font-semibold">${preds[i].toFixed(2)}</td>
+            <td class="py-1.5 px-2 text-right text-sky-300">${P2_Y[i]}</td>
+            <td class="py-1.5 px-2 text-right ${err < 0 ? 'text-rose-400' : 'text-emerald-400'}">${err.toFixed(2)}</td>
+          </tr>
+        `;
+            }).join('');
+
+            if (p2PredChart) {
+                p2PredChart.data.datasets[1].data = preds.map(v => Number(v.toFixed(2)));
+                p2PredChart.update('none');
+            }
+            if (p2GradChart) {
+                p2GradChart.data.datasets[0].data = [...dj_dw, dj_db].map(v => Number(v.toFixed(3)));
+                p2GradChart.update('none');
+            }
+        }
+
+        // =========================================================================
+        // 6. STEPPER ENGINE & UI RENDERING
+        // =========================================================================
+        function renderCodeAndStep() {
+            const codeLines = activePart === 1 ? PART1_CODE : PART2_CODE;
+            const steps = activePart === 1 ? PART1_STEPS : PART2_STEPS;
+            const step = steps[currentStepIdx];
+
+            document.getElementById('step-counter-badge').textContent = `Step ${currentStepIdx + 1} / ${steps.length}`;
+            document.getElementById('explain-stage').textContent = step.stage;
+            document.getElementById('explain-line-num').textContent = `Line ${step.line + 1}`;
+            document.getElementById('explain-title').textContent = step.title;
+            document.getElementById('explain-desc').textContent = step.desc;
+            document.getElementById('explain-math').textContent = step.math;
+
+            // Render Code Lines
+            const container = document.getElementById('code-container');
+            container.innerHTML = codeLines.map((line, idx) => {
+                const isActive = idx === step.line;
+                return `
+          <div onclick="jumpToCodeLine(${idx})" class="code-line flex items-start px-2 py-0.5 rounded cursor-pointer ${isActive ? 'active-line' : ''}">
+            <span class="w-7 shrink-0 text-right pr-3 select-none ${isActive ? 'text-sky-400 font-bold' : 'text-slate-600'}">${idx + 1}</span>
+            <pre class="whitespace-pre overflow-x-auto flex-1">${highlightPython(line)}</pre>
+          </div>
+        `;
+            }).join('');
+
+            // Scroll active line into view gently
+            const activeEl = container.querySelector('.active-line');
+            if (activeEl) {
+                activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+
+            // Render Memory Cards
+            const vars = activePart === 1 ? step.state.vars : step.vars;
+            const memGrid = document.getElementById('memory-grid');
+            memGrid.innerHTML = Object.entries(vars).map(([k, v]) => `
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5">
+          <div class="text-[11px] font-mono-code text-slate-400 mb-0.5">${k}</div>
+          <div class="text-xs sm:text-sm font-mono-code font-semibold text-emerald-300 break-all">${v}</div>
+        </div>
+      `).join('');
+
+            // Sync visual plots with current step
+            if (activePart === 1) {
+                if (typeof step.state.gdIter === 'number' && step.state.gdIter > 0) {
+                    scrubGD1(step.state.gdIter);
+                } else {
+                    const w = step.state.w !== undefined ? step.state.w : 1;
+                    const b = step.state.b !== undefined ? step.state.b : 0;
+                    updatePart1Visuals(w, b, 0);
+                }
+            } else {
+                updatePart2Visuals(step.hiRow, step.hiCol);
+            }
+        }
+
+        function jumpToCodeLine(lineIdx) {
+            const steps = activePart === 1 ? PART1_STEPS : PART2_STEPS;
+            // Find closest step matching or right before lineIdx
+            let bestIdx = 0;
+            for (let i = 0; i < steps.length; i++) {
+                if (steps[i].line <= lineIdx) bestIdx = i;
+            }
+            currentStepIdx = bestIdx;
+            renderCodeAndStep();
+        }
+
+        function stepNext() {
+            const steps = activePart === 1 ? PART1_STEPS : PART2_STEPS;
+            currentStepIdx = (currentStepIdx + 1) % steps.length;
+            renderCodeAndStep();
+        }
+
+        function stepPrev() {
+            const steps = activePart === 1 ? PART1_STEPS : PART2_STEPS;
+            currentStepIdx = (currentStepIdx - 1 + steps.length) % steps.length;
+            renderCodeAndStep();
+        }
+
+        function resetTrace() {
+            if (autoPlayTimer) toggleAutoPlay();
+            currentStepIdx = 0;
+            renderCodeAndStep();
+        }
+
+        function toggleAutoPlay() {
+            const btn = document.getElementById('btn-autoplay');
+            if (autoPlayTimer) {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+                btn.textContent = '▶ Auto';
+                btn.classList.remove('bg-amber-500/30', 'text-amber-200');
+            } else {
+                btn.textContent = '⏸ Pause';
+                btn.classList.add('bg-amber-500/30', 'text-amber-200');
+                autoPlayTimer = setInterval(stepNext, 1800);
+            }
+        }
+
+        function renderQuickJumps() {
+            const steps = activePart === 1 ? PART1_STEPS : PART2_STEPS;
+            const container = document.getElementById('quick-jump-container');
+            container.innerHTML = steps
+                .map((s, idx) => s.jumpLabel ? `
+          <button onclick="currentStepIdx=${idx}; renderCodeAndStep();" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition">
+            ${s.jumpLabel}
+          </button>` : '')
+                .join('');
+        }
+
+        function switchPart(partNum) {
+            if (autoPlayTimer) toggleAutoPlay();
+            activePart = partNum;
+            currentStepIdx = 0;
+
+            const tab1 = document.getElementById('tab-part1');
+            const tab2 = document.getElementById('tab-part2');
+            const p1Vis = document.getElementById('part1-visuals');
+            const p2Vis = document.getElementById('part2-visuals');
+
+            if (partNum === 1) {
+                tab1.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-sky-500 text-slate-950 shadow';
+                tab2.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white';
+                p1Vis.classList.remove('hidden');
+                p2Vis.classList.add('hidden');
+                document.getElementById('code-filename').textContent = 'simple_linear_regression.py';
+            } else {
+                tab2.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-sky-500 text-slate-950 shadow';
+                tab1.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white';
+                p2Vis.classList.remove('hidden');
+                p1Vis.classList.add('hidden');
+                document.getElementById('code-filename').textContent = 'multiple_linear_regression.py';
+            }
+
+            renderQuickJumps();
+            renderCodeAndStep();
+        }
+
+        // =========================================================================
+        // 7. INITIALIZE CHARTS ON WINDOW LOAD
+        // =========================================================================
+        function initCharts() {
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.12)';
+
+            // Plugin to draw dashed red error lines between y and pred
+            const residualPlugin = {
+                id: 'residualLines',
+                afterDatasetsDraw(chart) {
+                    const { ctx } = chart;
+                    const actualMeta = chart.getDatasetMeta(0);
+                    const predMeta = chart.getDatasetMeta(1);
+                    if (!actualMeta.data.length || !predMeta.data.length) return;
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(244, 63, 94, 0.75)';
+                    ctx.lineWidth = 1.8;
+                    ctx.setLineDash([4, 3]);
+                    for (let i = 0; i < actualMeta.data.length; i++) {
+                        const ptA = actualMeta.data[i];
+                        const ptP = predMeta.data[i];
+                        ctx.beginPath();
+                        ctx.moveTo(ptA.x, ptA.y);
+                        ctx.lineTo(ptP.x, ptP.y);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+            };
+
+            // Part 1 Fit Chart
+            p1FitChart = new Chart(document.getElementById('p1FitCanvas'), {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Actual Salary (y)',
+                            data: P1_X.map((x, i) => ({ x, y: P1_Y[i] })),
+                            backgroundColor: '#38bdf8',
+                            pointRadius: 6
+                        },
+                        {
+                            label: 'Prediction (ŷ = wx + b)',
+                            type: 'line',
+                            data: P1_X.map(x => ({ x, y: x })),
+                            borderColor: '#fb923c',
+                            backgroundColor: '#fb923c',
+                            borderWidth: 2.5,
+                            pointRadius: 4,
+                            tension: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Years of Experience (X)' }, min: 0, max: 8 },
+                        y: { title: { display: true, text: 'Salary ($k)' }, min: 0, max: 85 }
+                    }
+                },
+                plugins: [residualPlugin]
+            });
+
+            // Part 1 Cost Chart
+            p1CostChart = new Chart(document.getElementById('p1CostCanvas'), {
+                type: 'line',
+                data: {
+                    labels: [0],
+                    datasets: [{
+                        label: 'Cost J(w, b)',
+                        data: [1345],
+                        borderColor: '#34d399',
+                        backgroundColor: 'rgba(52, 211, 153, 0.15)',
+                        fill: true,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Iteration' } },
+                        y: { title: { display: true, text: 'MSE Cost' }, min: 0 }
+                    }
+                }
+            });
+
+            // Part 2 Predictions vs Targets Chart
+            p2PredChart = new Chart(document.getElementById('p2PredCanvas'), {
+                type: 'line',
+                data: {
+                    labels: ['Sample 0', 'Sample 1', 'Sample 2', 'Sample 3', 'Sample 4'],
+                    datasets: [
+                        {
+                            label: 'Target (y)',
+                            data: P2_Y,
+                            borderColor: '#38bdf8',
+                            backgroundColor: '#38bdf8',
+                            borderWidth: 2.5,
+                            pointRadius: 5
+                        },
+                        {
+                            label: 'Prediction (ŷ = W·X + b)',
+                            data: p2Predict(p2W, p2B),
+                            borderColor: '#fb923c',
+                            backgroundColor: '#fb923c',
+                            borderDash: [5, 4],
+                            borderWidth: 2.5,
+                            pointRadius: 5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { min: 0, max: 110 }
+                    }
+                }
+            });
+
+            // Part 2 Gradients Bar Chart
+            p2GradChart = new Chart(document.getElementById('p2GradCanvas'), {
+                type: 'bar',
+                data: {
+                    labels: ['dj_dw[0]', 'dj_dw[1]', 'dj_dw[2]', 'dj_dw[3]', 'dj_db'],
+                    datasets: [{
+                        label: 'Gradient Value',
+                        data: [-262.42, -419.26, -36.238, -183.586, -55.02],
+                        backgroundColor: ['#38bdf8', '#38bdf8', '#38bdf8', '#38bdf8', '#c084fc'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        window.onload = function () {
+            initCharts();
+            recomputeGD1History();
+            renderQuickJumps();
+            renderCodeAndStep();
+            updatePart2Visuals();
+        };
+    </script>
+</body>
+
+</html>

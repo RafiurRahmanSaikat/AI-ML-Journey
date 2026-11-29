@@ -1,0 +1,14 @@
+{% extends "school/cards/base.html" %}{% block css %}
+.pg{display:grid;grid-template-columns:repeat(2,86mm);gap:6mm 8mm;justify-content:center}
+.id{width:86mm;height:54mm;border:1px solid #1f3a5f;border-radius:3mm;overflow:hidden;position:relative;background:#fff;font-size:9.5px;page-break-inside:avoid}
+.id .top{background:#1f3a5f;color:#fff;display:flex;gap:6px;align-items:center;padding:3px 6px;height:12mm}.id .top img,.id .top .lg{width:9mm;height:9mm;object-fit:contain;background:#fff;border-radius:50%}.id .top b{font-size:10.5px;line-height:1.1;display:block}.id .top small{font-size:7.5px;opacity:.85}
+.id .bd{display:flex;gap:6px;padding:4px 6px}.id .ph{width:20mm;height:24mm;border:1px solid #777;display:grid;place-items:center;color:#999;font-size:8px;overflow:hidden}.id .ph img{width:100%;height:100%;object-fit:cover}
+.id .in{flex:1}.id .in div{margin:1px 0}.id .in b{display:inline-block;width:14mm;color:#444}.id .nm{font-size:11.5px;font-weight:700;color:#1f3a5f}
+.id .qr{position:absolute;right:4px;bottom:11mm;width:15mm;height:15mm}.id .ft{position:absolute;bottom:0;left:0;right:0;background:#eef2f8;text-align:center;font-size:7.5px;padding:2px;display:flex;justify-content:space-between;padding:2px 8px}
+.fill{min-width:20mm;font-weight:600}{% endblock %}
+{% block body %}{% for chunk in items %}{% if forloop.counter0|divisibleby:8 %}<div class="sheet"><div class="pg">{% endif %}
+<div class="id"><div class="top">{% if cfg.logo %}<img src="{{ cfg.logo.url }}">{% else %}<div class="lg" style="display:grid;place-items:center;color:#1f3a5f;font-weight:700;font-size:8px">RRS</div>{% endif %}<div><b>{{ cfg.name }}</b><small>EIIN {{ cfg.ein }} · {{ cfg.location }}</small></div></div>
+<div class="bd"><div class="ph">{% if chunk.s.photo %}<img src="{{ chunk.s.photo.url }}">{% else %}PHOTO{% endif %}</div><div class="in"><div class="nm"><span class="fill l" style="min-width:48mm">{{ chunk.s.name }}</span></div>
+<div><b>ID</b><span class="fill">{{ chunk.s.student_id }}</span></div><div><b>Class</b><span class="fill s">{{ chunk.e.school_class.name }}</span> <b style="width:auto">Sec</b> <span class="fill s" style="min-width:6mm">{{ chunk.e.section.name }}</span></div><div><b>Roll</b><span class="fill s">{{ chunk.e.roll|default_if_none:"" }}</span>{% if chunk.e.group %} <b style="width:auto">Grp</b> {{ chunk.e.group.name }}{% endif %}</div><div><b>Blood</b><span class="fill s">{{ chunk.s.blood_group }}</span></div><div><b>Phone</b><span class="fill">{{ chunk.s.mobile }}</span></div></div></div>
+{% if chunk.qr %}<img class="qr" src="{{ chunk.qr }}">{% endif %}<div class="ft"><span>Session {{ session.name }}</span><span>{{ cfg.headmaster_name }} · Head Master</span></div></div>
+{% if forloop.counter|divisibleby:8 or forloop.last %}</div></div>{% endif %}{% endfor %}{% endblock %}

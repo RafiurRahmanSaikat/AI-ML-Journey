@@ -1,0 +1,21 @@
+{% extends "school/base.html" %}{% block heading %}Cards &amp; documents{% endblock %}
+{% block content %}<form id="cf" method="get" target="_blank" class="card" style="max-width:760px">
+<p class="muted small">Every document can be printed for one student, a whole class/section, or as a <b>blank</b> form to fill by hand. Use “Print / Save as PDF” in the preview.</p>
+<div class="field"><label>Document</label><select id="kind" class="input">{% for k,m in kinds.items %}<option value="{{ k }}" data-who="{{ m.who }}" data-exam="{{ m.exam|yesno:'1,0' }}">{{ m.label }} — {{ m.note }}</option>{% endfor %}</select></div>
+<div class="field"><label>For</label><select name="mode" id="mode" class="input"><option value="individual">One person</option><option value="batch">Whole class / section</option><option value="blank">Blank (empty form)</option></select></div>
+<div id="o-exam" class="field"><label>Exam</label><select name="exam" id="exam" class="input"><option value="">—</option>{% for e in exams %}<option value="{{ e.id }}" data-class="{{ e.school_class_id }}">{{ e.school_class.name }} · {{ e.name }}</option>{% endfor %}</select></div>
+<div id="o-student" class="field"><label>Student</label><select name="enrollment" id="enr" class="input">{% for e in enrollments %}<option value="{{ e.id }}" data-class="{{ e.school_class_id }}">{{ e.school_class.name }}{{ e.section.name|default:"" }} · {{ e.roll }} · {{ e.student.name }}</option>{% endfor %}</select></div>
+<div id="o-staff" class="field"><label>Teacher / staff</label><select name="staff" class="input">{% for s in staff %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+<div id="o-batch" class="row"><div class="field"><label>Class</label><select name="class" class="input"><option value="">All</option>{% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div><div class="field"><label>Section</label><select name="section" class="input"><option value="">All</option>{% for s in sections %}<option value="{{ s.id }}">{{ s }}</option>{% endfor %}</select></div></div>
+<div id="o-copies" class="field"><label>Number of blank copies</label><input class="input" type="number" name="copies" value="1" min="1" max="60" style="width:100px"></div>
+<button class="btn pri">Open print preview</button></form>{% endblock %}
+{% block scripts %}<script>
+const $=id=>document.getElementById(id),f=$('cf');
+function upd(){const o=$('kind').selectedOptions[0],who=o.dataset.who,mode=$('mode').value,ex=o.dataset.exam=='1';
+ $('o-student').style.display=(who=='student'&&mode=='individual')?'':'none';$('o-staff').style.display=(who=='staff'&&mode=='individual')?'':'none';
+ $('o-batch').style.display=(mode=='batch'&&who=='student')?'':'none';$('o-copies').style.display=mode=='blank'?'':'none';
+ $('o-exam').style.display=(ex&&mode!='blank')||(ex&&mode=='blank')?'':'none';
+ $('enr').disabled=!(who=='student'&&mode=='individual');document.querySelector('[name=staff]').disabled=!(who=='staff'&&mode=='individual');}
+$('kind').onchange=$('mode').onchange=upd;upd();
+f.onsubmit=e=>{f.action="{% url 'cards' %}print/"+$('kind').value+"/";};
+</script>{% endblock %}

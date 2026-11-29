@@ -1,0 +1,9 @@
+{% extends "school/base.html" %}{% block h1 %}School &amp; grading settings{% endblock %}
+{% block content %}<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<div class="card"><h2>School profile</h2><div class="formgrid">{% for f in form %}{% include "school/partials/field.html" %}{% endfor %}</div></div>
+<div class="card"><h2>Grading scale (NCTB default)</h2><p class="muted">Applies to every exam unless the exam has its own scale. Percentage of the subject (or combined paper) total.</p>
+<div class="tw" style="max-width:560px"><table id="gs"><tr><th>Min %</th><th>Max %</th><th>Grade</th><th>GP</th></tr>
+{% for r in scale %}<tr><td><input class="inp" name="g_min" value="{{ r.min }}"></td><td><input class="inp" name="g_max" value="{{ r.max }}"></td><td><input class="inp" name="g_grade" value="{{ r.grade }}"></td><td><input class="inp" name="g_gp" value="{{ r.gp }}"></td></tr>{% endfor %}</table></div>
+<p><button type="button" class="btn s" onclick="let t=document.getElementById('gs').insertRow(-1);t.innerHTML=document.querySelector('#gs tr:last-child').innerHTML.replace(/value=\"[^\"]*\"/g,'value=\"\"')">+ Add row</button></p>
+<div class="f" style="max-width:420px"><label>Papers graded as one unit</label><input class="inp" name="combined" value="{{ combined }}"><div class="help muted">Format first:second, e.g. 101:102, 107:108. Leave empty to grade every paper alone.</div></div></div>
+<button class="btn p">Save settings</button></form>{% endblock %}

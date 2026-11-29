@@ -1,0 +1,6 @@
+{% extends "school/base.html" %}{% block h1 %}Document templates{% endblock %}
+{% block content %}
+<div class="setup-intro"><div><span class="intro-kicker">Reusable layouts</span><h2>Configure documents once</h2><p>Choose page settings, signature blocks, and custom text for each document type.</p></div></div>
+<form method="post" class="card">{% csrf_token %}<div class="formgrid">{% for f in form %}{% include "school/partials/field.html" %}{% endfor %}</div><button class="btn p">Save template</button></form>
+<div class="card"><div class="section-title"><h2>Saved templates</h2></div><div class="tw"><table><tr><th>Type</th><th>Name</th><th>Page</th><th>Signatures</th><th>Default</th></tr>{% for t in templates %}<tr><td>{{ t.kind }}</td><td><b>{{ t.name }}</b></td><td>{{ t.page_size }} · {{ t.margin_mm }}mm</td><td>{{ t.show_guardian_signature|yesno:"Guardian, -" }}, {{ t.show_class_teacher_signature|yesno:"Teacher, -" }}, {{ t.show_headmaster_signature|yesno:"Head, -" }}</td><td>{% if t.is_default %}<span class="pill ok">Default</span>{% else %}<span class="pill">Reusable</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="5" class="muted">No templates yet.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

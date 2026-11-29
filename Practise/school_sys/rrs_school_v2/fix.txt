@@ -1,0 +1,76 @@
+School config should contain all info related to school.
+
+Print / Save as PDF does not work. Create a dedicated save as button and implement functionality like PDF, CSV, Excel, etc.
+
+In the report card/marksheet display, CQ, short MCQ class assessment/project, practical, etc., nicely don't include full marks in the table for all subjects. Make a small info table at the top of the page where it includes the corresponding subjects' full marks and a grading system that you did at the bottom of the page.
+
+Admin can configure what will be included in a doc and save it as a template, then it can be reused or set as the default or not. All card & certificate templates can be configured from page size to everything by the UI because sometimes it is needed to write text on some pages, like the report card, then guardian sig, etc., and in other cards it may not require headmaster sig. All docs will have an autogen-unique ID digitally, and it can be configured, like the roll number for the model test, which will include 0 for boys and 1 for girls at the start so that it will be easy for us to make a seat plan similarly. Science will have 2 ARs, and commerce will have 3 at the end.
+
+In subject marks distribution, the marks distribution needs improvement. The UI needs to add components in it using a dropdown box instead of a tabular format. Also, add and remove buttons for it.
+
+Another issue is if I add a new exam or sometimes whatever it is, it must be at the top so that I don't have to scroll down for the exam to config.
+
+The filter needs to be automatic and also work by clicking the filter button and adding a clear filter as well. For example, if I select class six, then it should show only available sections of class six, not all the sections, and in class six there is no group, so it should not be available.
+
+When adding any students or teachers or staff, the roll ID, etc., needs to be automatically generated for students. It will be the last roll + 1 automatically in the roll. Not all classes have optional subjects; it is from class 8 to 10.
+
+Promotions do not work; fix it.
+
+Random test mark options are only available in dev mode.
+
+No need to plan for production-grade config, but use the .env file so that it will be easy to maintain and code.
+
+The entire thing needs to be mobile responsive; currently it is not. I also need dark/light mode as well.
+
+Classes, groups & sections: not all classes have groups; it is only from classes 8 to 10. Also, improve the UI/UX of classes, groups & sections.
+
+In the curriculum, for subjects per class, there is no need for an enable/disable button for compulsory subjects; it is automatic for all classes.
+
+The ID cards section includes a QR code for all students and teachers, where they will have a username and one-time password, and this account can be activated by entering the student's ID card number, birth certificate number, parents' name, DOB, etc. For students, with this, they can activate, and they must change the provided password at the first login. They can use it for seeing results and other purposes, like seeing fees, dues, receiving notices, etc. For teachers, it will be a NID number, and the admin will approve it, and then it can be used.
+
+Fix those generic names like "report card" / "marksheet." Testimonial/character certificate: use specific names.
+
+All action buttons need easy access, like at the top, not at the bottom.
+
+The sidebar can be hidden in the mark entry section. Students' names can be toggled hidden for better visibility, and these sections need to be hidden for better readability visibility for mark entry (Half Yearly Exam · Class Six · 2026).
+
+Session
+
+2026 (current)
+
+Section
+
+All sections
+
+25 students · 13 subjects · 0 unsaved subject sheets · 2 selected · 1 saved
+
+Save (Ctrl+S)
+
+Result
+
+Subject
+
+All subjects
+
+Component
+
+All components
+
+Fill with
+
+Full marks
+
+Cells
+
+Only empty cells
+
+Apply fill.
+
+Clear
+
+🎲 Random fill all (test)
+
+Tips: click/drag/shift+click to select. · Enter ↓ Arrows move · A = absent · Ctrl+D: fill down · Ctrl+R to fill right · Paste from Excel works · Double-click a column header = full marks · Click a row number to select the row. · Del clears
+
+I like those colors in the UI, but I like blue and green for the UI in Mark Entry in the UI. Use nice colors for highlighting the total disabled, etc
+

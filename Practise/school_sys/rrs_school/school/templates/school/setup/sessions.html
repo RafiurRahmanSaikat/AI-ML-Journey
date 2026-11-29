@@ -1,0 +1,7 @@
+{% extends "school/base.html" %}{% block h1 %}Academic sessions{% endblock %}
+{% block content %}<div class="grid g2"><div class="card"><h2>Sessions</h2><div class="tw"><table><tr><th>Session</th><th>Students</th><th>Exams</th><th></th></tr>
+{% for r in rows %}<tr><td><b>{{ r.s.name }}</b> {% if r.s.is_current %}<span class="pill ok">current</span>{% endif %}</td><td>{{ r.students }}</td><td>{{ r.exams }}</td><td style="white-space:nowrap">
+{% if not r.s.is_current %}<form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="do" value="current"><input type="hidden" name="id" value="{{ r.s.id }}"><button class="btn s">Make current</button></form>
+<form method="post" style="display:inline" onsubmit="return confirm('Delete session?')">{% csrf_token %}<input type="hidden" name="do" value="delete"><input type="hidden" name="id" value="{{ r.s.id }}"><button class="btn s d">Delete</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+<p class="muted" style="font-size:12px">The current session is shown by default everywhere. Older sessions only appear after you pick them in the Session selector.</p></div>
+<form method="post" class="card"><h2>New session</h2>{% csrf_token %}<input type="hidden" name="do" value="add">{% for f in form %}{% include "school/partials/field.html" %}{% endfor %}<button class="btn p">Create session</button></form></div>{% endblock %}

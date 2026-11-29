@@ -1,0 +1,25 @@
+{% extends "school/base.html" %}{% block heading %}Marks · {{ exam.school_class.name }} {{ exam.name }} {{ exam.session.name }}{% endblock %}
+{% block content %}
+{% if locked %}<div class="msg warning">This exam is published. Only the administrator can change marks.</div>{% endif %}
+<div class="toolbar"><div><label>Section</label><select id="f-section" class="input"><option value="">All</option>{% for s in sections %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+{% if groups %}<div><label>Group</label><select id="f-group" class="input"><option value="">All</option>{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></div>{% endif %}
+<button class="btn" id="reload">Load</button><span class="sp"></span>
+<button class="btn" id="open-fill">⚡ Quick fill…</button><button class="btn" id="open-random">🎲 Random fill (testing)</button>
+<a class="btn" href="{% url 'marks_sheet' exam.id %}">Excel sheet</a>
+<form method="post" action="{% url 'marks_import' exam.id %}" enctype="multipart/form-data" class="row" style="margin:0">{% csrf_token %}<input type="file" name="file" accept=".csv,.xlsx" class="input" style="max-width:190px"><button class="btn">Import</button></form></div>
+<div class="muted small" style="margin-bottom:6px">Excel-like: arrows / Enter / Tab move · type to replace · <b>A</b> = absent · Delete clears · Shift+click or Shift+arrows select a range · <b>Ctrl+D</b> fill down · <b>Ctrl+R</b> fill right · paste from Excel · Ctrl+S saves. Hatched cells = subject not taken by that student (group/religion/4th subject).</div>
+<div class="mg-wrap" id="wrap"><table class="mg" id="grid"></table></div>
+<div class="sticky-save"><button class="btn pri" id="save" {% if locked %}disabled{% endif %}>Save all</button><span id="status" class="muted small">Loading…</span><span class="sp"></span><a class="btn" href="{% url 'results_exam' exam.id %}">View results →</a></div>
+
+<div class="modal" id="m-fill"><div class="card"><h2>Quick fill</h2>
+<div class="field"><label>Where</label><select id="qf-scope" class="input"><option value="sel">Selected cells</option><option value="all">Whole sheet</option></select></div>
+<div class="field"><label>Subject (for the whole sheet)</label><select id="qf-subject" class="input"></select></div>
+<div class="field"><label>Component</label><select id="qf-comp" class="input"></select></div>
+<div class="field"><label>Value</label><select id="qf-mode" class="input"><option value="full">Full marks</option><option value="fixed">Fixed number…</option><option value="pct">Percent of full marks…</option><option value="clear">Clear</option></select><input id="qf-val" class="input" type="number" step="0.5" placeholder="number" style="margin-top:6px"></div>
+<label><input type="checkbox" id="qf-empty"> Only fill empty cells</label><div class="row" style="margin-top:12px"><button class="btn pri" id="qf-go">Fill</button><button class="btn" data-close>Close</button></div></div></div>
+<div class="modal" id="m-rand"><div class="card"><h2>Random fill (testing)</h2><p class="muted small">Fills the loaded students with realistic random marks. Nothing is saved until you press Save all.</p>
+<div class="row"><div><label>Weakest %</label><input id="r-min" class="input" type="number" value="35" style="width:90px"></div><div><label>Strongest %</label><input id="r-max" class="input" type="number" value="98" style="width:90px"></div></div>
+<label style="margin-top:8px"><input type="checkbox" id="r-empty" checked> Only fill empty cells</label><label><input type="checkbox" id="r-abs"> Make ~1% of subjects absent</label>
+<div class="row" style="margin-top:12px"><button class="btn pri" id="r-go">Fill randomly</button><button class="btn" data-close>Close</button></div></div></div>
+{% endblock %}
+{% block scripts %}{% load static %}<script>window.MARKS={data:"{% url 'marks_data' exam.id %}",save:"{% url 'marks_save' exam.id %}",csrf:"{{ csrf_token }}"};</script><script src="{% static 'school/marks.js' %}"></script>{% endblock %}
